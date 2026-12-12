@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f6f2cd">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <title>購清楚</title>
 <script>try { var t = localStorage.getItem('restock.theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -658,6 +659,173 @@ main.has-cobar ~ .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
 /* 矮螢幕把假手機縮小，整個教學不用捲就看得完 */
 @media (max-height:820px){.tour-phone{zoom:.85}.tour-cap{min-height:0}}
 @media (max-height:700px){.tour-phone{zoom:.7}.tour{gap:10px}}
+/* ══ Apple 風格外觀（依 Apple Human Interface Guidelines，參考 dickwu/apple-design-skill 的 tokens）══
+   只改外觀，不動功能。放在樣式表最後，蓋過上面的奶油黃外觀。
+   顏色：iOS 系統色（systemGroupedBackground、label、systemBlue…），文字對比都 ≥ 4.5:1。
+   字級：iOS Dynamic Type 預設大小（Large Title 34、Title 2 22、Title 3 20、Headline/Body 17、Subhead 15、Footnote 13）。 */
+:root{
+  --bg:#f2f2f7; --bg-alt:#f2f2f7; --surface:#ffffff; --tile:#f2f2f7; --tile-2:#e5e5ea; --seg-on:#ffffff;
+  --fg:#000000; --fg-2:#6e6e73; --fg-3:#6e6e73; --line:#c6c6c8; --line-soft:rgba(60,60,67,.18);
+  --fill:rgba(118,118,128,.12); --fill-2:rgba(118,118,128,.2);
+  --accent:#0071ec; --accent-press:#0062ce; --link:#0062ce; --on-accent:#ffffff; --accent-soft:rgba(0,122,255,.12);
+  --btn:#0071ec; --on-btn:#ffffff; --btn-press:#0062ce;
+  --ok:#1b7a33; --ok-soft:rgba(52,199,89,.16); --warn:#c93400; --warn-soft:rgba(255,149,0,.16); --danger:#d70015;
+  --glass:rgba(249,249,251,.78); --glass-line:rgba(0,0,0,.08); --scrim:rgba(0,0,0,.32);
+  --shadow:0 8px 28px rgba(0,0,0,.10); --shadow-sm:none;
+  --c1:#ffffff; --c2:#ffffff; --c3:#ffffff; --c4:#ffffff; --on-c:#000000;
+  --pill-bg:var(--glass); --pill-fg:#3a3a3c; --pill-on-bg:rgba(118,118,128,.16); --pill-on-fg:#0062ce;
+  --note:rgba(255,204,0,.2);
+  --finish:#248a3d; --finish-press:#1e7533;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","PingFang TC","Helvetica Neue","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  --t-hero:34px; --t-h1:34px; --t-h2:22px;
+  --r-lg:22px; --r-md:14px; --r-sm:10px;
+  --ease:cubic-bezier(.32,.72,0,1);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#000000; --bg-alt:#000000; --surface:#1c1c1e; --tile:#2c2c2e; --tile-2:#3a3a3c; --seg-on:#636366;
+    --fg:#ffffff; --fg-2:#aeaeb2; --fg-3:#98989d; --line:#38383a; --line-soft:rgba(84,84,88,.6);
+    --fill:rgba(118,118,128,.24); --fill-2:rgba(118,118,128,.32);
+    --accent:#0974df; --accent-press:#0a84ff; --link:#3f9eff; --on-accent:#ffffff; --accent-soft:rgba(10,132,255,.2);
+    --btn:#0974df; --on-btn:#ffffff; --btn-press:#0a84ff;
+    --ok:#30d158; --ok-soft:rgba(48,209,88,.18); --warn:#ff9f0a; --warn-soft:rgba(255,159,10,.18); --danger:#ff453a;
+    --glass:rgba(30,30,32,.78); --glass-line:rgba(255,255,255,.1); --scrim:rgba(0,0,0,.55);
+    --shadow:0 8px 28px rgba(0,0,0,.5);
+    --c1:#1c1c1e; --c2:#1c1c1e; --c3:#1c1c1e; --c4:#1c1c1e; --on-c:#ffffff;
+    --pill-fg:#d1d1d6; --pill-on-bg:rgba(118,118,128,.32); --pill-on-fg:#3f9eff;
+    --note:rgba(255,214,10,.18);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#000000; --bg-alt:#000000; --surface:#1c1c1e; --tile:#2c2c2e; --tile-2:#3a3a3c; --seg-on:#636366;
+  --fg:#ffffff; --fg-2:#aeaeb2; --fg-3:#98989d; --line:#38383a; --line-soft:rgba(84,84,88,.6);
+  --fill:rgba(118,118,128,.24); --fill-2:rgba(118,118,128,.32);
+  --accent:#0974df; --accent-press:#0a84ff; --link:#3f9eff; --on-accent:#ffffff; --accent-soft:rgba(10,132,255,.2);
+  --btn:#0974df; --on-btn:#ffffff; --btn-press:#0a84ff;
+  --ok:#30d158; --ok-soft:rgba(48,209,88,.18); --warn:#ff9f0a; --warn-soft:rgba(255,159,10,.18); --danger:#ff453a;
+  --glass:rgba(30,30,32,.78); --glass-line:rgba(255,255,255,.1); --scrim:rgba(0,0,0,.55);
+  --shadow:0 8px 28px rgba(0,0,0,.5);
+  --c1:#1c1c1e; --c2:#1c1c1e; --c3:#1c1c1e; --c4:#1c1c1e; --on-c:#ffffff;
+  --pill-fg:#d1d1d6; --pill-on-bg:rgba(118,118,128,.32); --pill-on-fg:#3f9eff;
+  --note:rgba(255,214,10,.18);
+}
+
+/* 字：iOS 字級，中文不加字距 */
+body{letter-spacing:0;line-height:1.4}
+.hero-title,.list-title{font-size:34px;font-weight:700;line-height:41px;letter-spacing:-.01em}
+.tagline{font-size:15px;font-weight:400;color:var(--fg-2);margin-top:2px}
+.section-title{font-size:22px;font-weight:700;line-height:28px;letter-spacing:0;margin:10px 0 12px}
+.sec-head h2,.sec-head h3{font-size:20px;font-weight:600}
+.eyebrow{font-size:13px;font-weight:600;color:var(--fg-2)}
+.brand{font-size:15px;font-weight:600;color:var(--fg)}
+::placeholder{color:var(--fg-3);opacity:1}
+
+/* 按鈕：膠囊形，主要按鈕藍底白字，次要按鈕灰底藍字 */
+.btn{font-weight:600;min-height:44px}
+.btn-primary,.btn-primary:hover{background:var(--btn);color:var(--on-btn)}
+.btn-primary:active{background:var(--btn-press)}
+.btn-secondary{background:var(--fill);color:var(--link)}
+.btn-secondary:hover{background:var(--fill-2)}
+.btn-danger{background:var(--fill);color:var(--danger)}
+.btn-google{background:var(--surface);color:var(--fg);border:0;box-shadow:inset 0 0 0 .5px var(--line)}
+.icon-btn{background:var(--fill);color:var(--fg-2)}
+.help-btn{color:var(--link)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* 卡片和列：白底、無邊框、無彩色，像「設定」裡的分組列表 */
+.banner,.empty,.item,.pk-row,.prod-card,.hist-card,.tile,.band.alt .tile,.buy-row,.srow-card,.tp-card,.tp-row{border:0;box-shadow:none}
+.banner,.item,.pk-row,.prod-card,.hist-card,.tile,.buy-row{border-radius:var(--r-md)}
+.empty{border-radius:var(--r-lg)}
+.buy-row:hover,.pk-row:hover{background:var(--surface)}
+.buy-row:active,.pk-row:active{background:var(--tile)}
+.pill{background:var(--fill);color:var(--fg-2);font-weight:600}
+.chip{background:var(--fill)}
+.chip:hover{background:var(--fill-2)}
+.chip[aria-pressed="true"],.chip[aria-pressed="true"]:hover{background:var(--accent);color:var(--on-accent)}
+.cat-btn[aria-pressed="true"] .mono-tile{background:var(--accent);color:var(--on-accent)}
+.mono-tile,.th,.item .th{background:var(--tile)}
+.cat-btn>span.n{background:var(--accent);color:#fff;font-weight:600}
+.store-tile{background:var(--surface);border-width:2px}
+.store-tile[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.seg{background:var(--fill);border-radius:9px;padding:2px}
+.seg button{border-radius:7px;min-height:32px;font-size:13px;font-weight:600}
+.seg button[aria-pressed="true"]{box-shadow:0 3px 8px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
+.toggle input{accent-color:var(--ok)}
+
+/* 輸入框：灰色填色，聚焦時藍框 */
+input[type="text"],input[type="email"],input[type="search"],input[type="datetime-local"],input[type="date"],input:not([type]),select,textarea{border:0;background:var(--fill);border-radius:10px}
+.sheet input[type="text"],.sheet input[type="email"],.sheet input[type="search"],.sheet input:not([type]),.sheet select,.sheet textarea,.sheet input[type="date"],.sheet input[type="datetime-local"]{background:var(--surface)}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px var(--accent-soft),inset 0 0 0 1px var(--accent)}
+.field>span,.field>legend{font-size:13px;font-weight:400;color:var(--fg-2);text-transform:none;margin-bottom:2px;padding-left:4px}
+
+/* 首頁摘要卡、清單進度卡：白卡、大數字、藍色進度條 */
+.sum-card,.prog-card{background:var(--surface);color:var(--fg);border-radius:var(--r-lg)}
+.sum-card small,.prog-card span{color:var(--fg-2);opacity:1;font-weight:400}
+.sum-card strong{font-size:40px}
+.sum-card .sum-r{color:var(--fg-2);font-weight:600}
+.sum-card .progress,.prog-card .progress{background:var(--fill)}
+.sum-card .progress>i,.prog-card .progress>i,.progress>i{background:var(--accent)}
+.sum-card.done,.prog-card.done{background:var(--surface)}
+.sum-card.done strong,.prog-card.done strong{color:var(--ok)}
+.progress{background:var(--fill)}
+
+/* 首頁清單卡：全部白卡，用藍色小圓箭頭帶出可以點 */
+.list-card,.list-card:nth-child(n),.list-card.list-card.done{background:var(--surface);color:var(--fg);border-radius:var(--r-lg)}
+.list-card:hover{transform:none;box-shadow:var(--shadow)}
+.list-card:active{transform:scale(.985)}
+.lc-title{font-size:22px;font-weight:700;line-height:28px}
+.lc-meta{color:var(--fg-2)}
+.lc-meta i{background:var(--fill);color:var(--link)}
+.lc-go{width:32px;height:32px;font-size:20px;background:var(--accent-soft);color:var(--link)}
+.lc-foot{background:var(--tile);border-radius:12px}
+.lc-face{background:#8e8e93;color:#fff;border-color:var(--tile)}
+.lc-faces small{color:var(--fg-2)}
+.lc-tag,.list-card:nth-child(4n+3) .lc-tag{background:var(--accent-soft);color:var(--link);font-weight:600}
+.list-card .pill{background:var(--fill);color:var(--fg-2)}
+.list-card.done .lc-tag{background:var(--ok-soft);color:var(--ok)}
+
+/* 清單項目：店家分組標題用 iOS 分組小標，勾選圈用藍色 */
+.store-sub,.store-sub:first-of-type{display:block;background:none;color:var(--fg-2);padding:0 4px;border-radius:0;font-size:13px;font-weight:600;margin:24px 0 8px}
+.store-sub:first-of-type{margin-top:14px}
+.item.bought{background:var(--surface);opacity:.7}
+.item-name{font-size:17px}
+.item-note{background:var(--note);color:var(--fg)}
+.check>span{border-color:var(--line)}
+.item.bought .check>span,.srow.bought .check>span{background:var(--accent);border-color:var(--accent);color:#fff}
+.stepper{background:var(--fill);border:0;height:34px}
+.stepper button{color:var(--link);width:38px;height:34px}
+.srow,.srow-bg,.srow-card{border-radius:var(--r-md)}
+.srow[data-dir="right"] .srow-bg{background:var(--ok);color:#fff}
+.srow[data-dir="left"] .srow-bg{background:#ff9500;color:#000}
+.srow-why{color:var(--link)}
+
+/* 底部導覽列：浮在畫面上的毛玻璃膠囊（iOS 26 分頁列），選中的分頁藍字灰底 */
+.nav-links{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:0 8px 28px rgba(0,0,0,.12),inset 0 0 0 .5px var(--glass-line);padding:5px;gap:2px}
+.nav-links button{color:var(--pill-fg);font-weight:500;font-size:10px;border-radius:980px}
+.nav-links button:hover,.nav-links button:not([aria-current="page"]):hover{color:var(--fg);background:none}
+.nav-links button[aria-current="page"]{background:var(--pill-on-bg);color:var(--pill-on-fg);font-weight:600}
+.nav-add{background:var(--accent)!important;color:var(--on-accent)!important}
+
+/* 底部結帳列：同一種毛玻璃，按鈕跟著系統色 */
+.cobar{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:0 8px 28px rgba(0,0,0,.12),inset 0 0 0 .5px var(--glass-line);border-radius:var(--r-lg)}
+.cobar p{color:var(--fg-2)}
+.cobar p strong{color:var(--fg)}
+.cobar .btn-primary{background:var(--btn);color:var(--on-btn)}
+.cobar .btn-secondary{background:var(--fill);color:var(--link)}
+
+/* 面板：灰底、頂端毛玻璃，像 iOS 的 sheet */
+.sheet{background:var(--bg)}
+.sheet-head{border-bottom:.5px solid var(--line-soft)}
+.sheet-head h2{font-size:17px;font-weight:600}
+
+/* 提示、頁尾、教學 */
+.hint{background:var(--accent-soft);border-radius:var(--r-sm)}
+.toast{background:rgba(28,28,30,.92);color:#fff;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.foot{color:var(--fg-2)}
+.tour-tap{background:rgba(0,122,255,.3)}
+.tp-cats .on .mono-tile{background:var(--accent);color:var(--on-accent)}
+.tour-phone{border-color:#1c1c1e}
+.set-row{border-top:.5px solid var(--line)}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
