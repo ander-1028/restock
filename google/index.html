@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f6f2cd">
+<meta name="theme-color" content="#f1f8f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1a16" media="(prefers-color-scheme: dark)">
 <title>購清楚</title>
 <script>try { var t = localStorage.getItem('restock.theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -658,6 +659,84 @@ main.has-cobar ~ .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
 /* 矮螢幕把假手機縮小，整個教學不用捲就看得完 */
 @media (max-height:820px){.tour-phone{zoom:.85}.tour-cap{min-height:0}}
 @media (max-height:700px){.tour-phone{zoom:.7}.tour{gap:10px}}
+/* ── 薄荷早晨配色（綠色，2026-12 改版）：淺色、深色兩套 ── */
+:root,:root[data-theme="light"]{
+  --bg:#f1f8f5; --bg-alt:#f1f8f5; --surface:#ffffff; --tile:#e3f4ec; --tile-2:#cfeadc; --seg-on:#ffffff;
+  --fg:#0f2a22; --fg-2:#4d6b61; --fg-3:#557268; --line:#d6ebe1; --line-soft:#e3f1ea;
+  --accent:#0b8f6a; --accent-press:#087556; --link:#087556; --on-accent:#ffffff; --accent-soft:rgba(11,143,106,.14);
+  --btn:#0b8f6a; --on-btn:#ffffff; --btn-press:#087556;
+  --glass:rgba(255,255,255,.82); --pill-bg:#0f2a22; --pill-fg:#a9c7bc; --pill-on-bg:#0b8f6a; --pill-on-fg:#ffffff;
+  --card-shadow:0 6px 20px rgba(15,42,34,.07); color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1a16; --bg-alt:#0f1a16; --surface:#17251f; --tile:#1f3229; --tile-2:#284036; --seg-on:#2f4a3e;
+    --fg:#e6f4ee; --fg-2:#9fbfb2; --fg-3:#7d9c90; --line:#2a3f36; --line-soft:#22352d;
+    --accent:#2fd4a0; --accent-press:#5ee0b6; --link:#6fe3bd; --on-accent:#062016; --accent-soft:rgba(47,212,160,.18);
+    --btn:#2fd4a0; --on-btn:#062016; --btn-press:#5ee0b6;
+    --glass:rgba(15,26,22,.82); --pill-bg:#08110e; --pill-fg:#8fb3a5; --pill-on-bg:#2fd4a0; --pill-on-fg:#062016;
+    --card-shadow:none; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1a16; --bg-alt:#0f1a16; --surface:#17251f; --tile:#1f3229; --tile-2:#284036; --seg-on:#2f4a3e;
+  --fg:#e6f4ee; --fg-2:#9fbfb2; --fg-3:#7d9c90; --line:#2a3f36; --line-soft:#22352d;
+  --accent:#2fd4a0; --accent-press:#5ee0b6; --link:#6fe3bd; --on-accent:#062016; --accent-soft:rgba(47,212,160,.18);
+  --btn:#2fd4a0; --on-btn:#062016; --btn-press:#5ee0b6;
+  --glass:rgba(15,26,22,.82); --pill-bg:#08110e; --pill-fg:#8fb3a5; --pill-on-bg:#2fd4a0; --pill-on-fg:#062016;
+  --card-shadow:none; color-scheme:dark;
+}
+.sum-card,.prog-card{background:linear-gradient(135deg,#12b886,#0b7f8f);color:#fff;box-shadow:0 16px 32px rgba(11,127,143,.22)}
+.sum-card small,.sum-card .sum-r,.prog-card span{color:rgba(255,255,255,.92)}
+.sum-card .progress,.prog-card .progress{background:rgba(255,255,255,.3)} .sum-card .progress>i,.prog-card .progress>i{background:#fff}
+.sum-card.done{background:linear-gradient(135deg,#5fae8f,#4a8b7d)}
+.list-card,.prod-card{box-shadow:var(--card-shadow)}
+.item{box-shadow:var(--card-shadow)}
+.lc-go,.lc-face{background:var(--accent);color:var(--on-accent)}
+.lc-foot{background:var(--tile)}
+.lc-tag{background:var(--surface);color:var(--link)}
+.mono-tile,.th{background:var(--tile)}
+.store-sub{color:var(--accent)}
+.prod-card .ph{background:var(--tile)}
+.nav-links button:not([aria-current="page"]):hover{color:var(--pill-on-bg)}
+.nav-add{background:#ffcf33!important;color:#0f2a22!important}
+
+/* ── 一行輸入新增 ── */
+.qa{margin:18px auto 0;max-width:560px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:14px;box-shadow:var(--card-shadow)}
+.qa-row{display:flex;gap:8px;align-items:center}
+.qa-row input{flex:1;min-width:0;min-height:52px;font-size:18px;background:var(--bg);border-radius:14px}
+.qa-btn{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--tile);color:var(--accent)}
+.qa-btn.go{background:var(--btn);color:var(--on-btn)}
+.qa-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.qa-target{margin:10px 2px 0;font-size:14px;color:var(--fg-2);display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.qa-target b{color:var(--fg);font-weight:600}
+.qa-target select{width:auto;min-height:32px;padding:2px 30px 2px 10px;font-size:14px;font-weight:600;color:var(--link);background-color:var(--tile);border:0;border-radius:999px}
+.qa-pending{margin:8px 2px 0;font-size:14px;color:var(--accent);font-weight:600}
+.qa-sug{display:grid;gap:4px;margin-top:8px}
+.qa-sug:empty{display:none}
+.qa-sug button{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 10px;border-radius:12px;background:var(--tile);color:var(--fg);font-size:15px}
+.qa-sug button small{color:var(--fg-2);font-size:13px}
+.qa-sug .th{width:34px;height:34px;border-radius:10px;background:var(--surface)}
+.qa-sug .th .mono .ic,.freq-chip .th .ic{width:18px;height:18px}
+.qa-sug .plus{margin-left:auto;color:var(--accent);font-weight:700}
+.freq{margin-top:12px}
+.freq h4{font-size:13px;color:var(--fg-2);font-weight:600;margin:0 2px 8px}
+.freq-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.freq-row::-webkit-scrollbar{display:none}
+.freq-chip{flex:none;display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;background:var(--tile);color:var(--fg);font-size:15px;font-weight:500;white-space:nowrap;min-height:40px}
+.freq-chip .th{width:30px;height:30px;border-radius:50%;background:var(--surface)}
+.freq-chip.plain{padding-left:14px}
+.freq-chip .n{background:var(--accent);color:var(--on-accent);border-radius:999px;font-size:12px;font-weight:700;padding:1px 7px}
+.hero .qa + .sum-card{max-width:560px;margin-inline:auto}
+.home-links{justify-content:center;margin-top:14px}
+/* 買到時順手補照片 */
+.cap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface);border:1.5px solid var(--accent);border-radius:var(--r-md);padding:12px 14px;margin:0 0 14px}
+.cap .th{width:44px;height:44px;border-radius:12px}
+.cap-text{flex:1;min-width:160px}
+.cap-text strong{display:block;font-size:15px}
+.cap-text small{color:var(--fg-2);font-size:13px}
+.cap-acts{display:flex;gap:6px;flex-wrap:wrap}
+.shop-share{margin-top:10px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -668,10 +747,9 @@ main.has-cobar ~ .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
   <div class="wrap">
     <button class="brand" data-go="lists">購清楚</button>
     <nav class="nav-links" aria-label="主要頁面">
-      <button data-go="lists"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-5.5h4V20"/></svg><span>首頁</span></button>
-      <button data-go="products"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h2.6l2.3 11h10.8l2.1-8H6.2"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg><span>商品</span></button>
-      <button class="nav-add" data-act="create"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>新增</span></button>
-      <button data-go="history"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>紀錄</span></button>
+      <button data-go="lists"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-5.5h4V20"/></svg><span>清單</span></button>
+      <button data-go="products"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h2.6l2.3 11h10.8l2.1-8H6.2"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg><span>常買</span></button>
+      <button class="nav-add" data-act="qa-focus" aria-label="新增要買的"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>新增</span></button>
       <button data-go="me"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>設定</span></button>
     </nav>
     <button class="help-btn" data-act="feedback" aria-label="回報問題" title="回報問題"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6.5" rx="1.6"/><rect x="17" y="13" width="4" height="6.5" rx="1.6"/><path d="M19 19.5c0 1.6-1.6 2.5-4 2.5h-2"/></svg></button>
@@ -679,7 +757,7 @@ main.has-cobar ~ .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
   </div>
 </header>
 <main id="app"></main>
-<footer class="foot"><div class="wrap"><p>購清楚・版本 2.3 Google 登入版（10/27 採買模式、左右滑）</p><p id="foot-mode">正在連線…</p></div></footer>
+<footer class="foot"><div class="wrap"><p>購清楚・版本 2.4（12 月綠色改版、一行輸入新增）</p><p id="foot-mode">正在連線…</p></div></footer>
 <div class="cobar" id="cobar" hidden></div>
 <div id="sheet-root"></div>
 <div id="overlay-root"></div>
@@ -785,7 +863,11 @@ var EN = {
   '哪個牌子、什麼規格，拍張照存起來。': 'Which brand, which size: snap a photo and save it.', '項商品，全家共用': 'products, shared with family',
   '新增商品': 'New product', '搜尋品名、品牌、條碼': 'Search name, brand, barcode', '搜尋商品': 'Search products', '店家': 'Stores', '全部店家': 'All stores',
   '品類': 'Category', '全部': 'All', '還沒有': 'No', '例如：': 'e.g. ', '。寫清楚規格，代買的人才不會拿錯。': ' yet. Write the exact size so nobody grabs the wrong one.',
-  '新增': 'Create', '商品庫是空的': 'No products yet', '先從家裡最常補的東西開始，例如衛生紙、牛奶。': 'Start with what you restock most, like toilet paper or milk.',
+  '新增': 'Create', '常買': 'Usuals', '常買商品': 'Usual items', '購買紀錄 ›': 'History ›', '常買商品 ›': 'Usual items ›', '另開一張清單 ›': 'Start another list ›',
+  '想到什麼就打進來，細節到店裡再補。': 'Type it when you think of it. Add details at the store.', '要買什麼？例：鮮奶 2': 'What do you need? e.g. milk 2',
+  '常買，點一下就加': 'Usuals, tap to add', '還沒有常買的，先點幾個': 'No usuals yet, tap a few', '加到': 'Add to', '告訴對方要買什麼': 'Tell them what to buy',
+  '拍照': 'Photo', '掃條碼': 'Scan barcode', '補品牌': 'Add brand', '略過': 'Skip', '這項不用問': "Don't ask for this", '存張照片或條碼，下次誰去買都不會拿錯': 'Save a photo or barcode so nobody buys the wrong one next time',
+  '品名': 'Name', '家裡要買的': 'Home list', '新增要買的': 'Add something', '加入': 'Add', '掃條碼加入': 'Scan to add', '商品庫是空的': 'No products yet', '先從家裡最常補的東西開始，例如衛生紙、牛奶。': 'Start with what you restock most, like toilet paper or milk.',
   '找不到符合的商品': 'No matching products', '換個關鍵字，或切回「全部」看看。': 'Try another word, or switch back to “All”.', '可補條碼': 'Add barcode',
   // 紀錄頁
   '購買紀錄': 'Purchase history', '買過的清單，一鍵再買一次。': 'Past lists. Buy again in one tap.', '還沒有紀錄': 'No history yet',
@@ -1521,7 +1603,7 @@ function render(opts) {
   ensureNames();
 }
 function updateChrome() {
-  const cur = VIEW === 'list' ? 'lists' : VIEW;
+  const cur = VIEW === 'list' ? 'lists' : VIEW === 'history' ? 'products' : VIEW;
   $$('.nav-links button').forEach(b => { if (b.dataset.go === cur) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   const s = $('#sync'); s.dataset.mode = MODE;
   s.querySelector('span').textContent = MODE === 'cloud' ? '已同步' : MODE === 'local' ? '僅本機' : (MODE === 'login' || MODE === 'denied') ? '未登入' : '連線中';
@@ -1548,9 +1630,10 @@ function viewLists() {
   else status = active.length + ' 張清單待採買' + (nOver ? '・' + nOver + ' 張已過提醒時間' : '');
   let h = '<section class="band hero"><div class="wrap">' +
     '<h1 class="hero-title' + R() + '">購清楚</h1>' +
-    '<p class="tagline' + R(1) + '">說清楚哪一罐，就不會買錯。</p>' +
+    '<p class="tagline' + R(1) + '">想到什麼就打進來，細節到店裡再補。</p>' +
+    qaBox() +
     (ready() && active.length ? sumCard(active) : '<p class="hero-status' + R(2) + '">' + esc(status) + '</p>') +
-    '<div class="cta-row' + R(2) + '"><button class="btn btn-primary" data-act="new-list">新建清單</button><button class="btn-link" data-go="products">管理商品 ›</button></div>' +
+    '<div class="cta-row home-links' + R(2) + '"><button class="btn-link" data-act="new-list">另開一張清單 ›</button><button class="btn-link" data-go="products">常買商品 ›</button></div>' +
     '</div></section>';
   let body;
   if (!ready()) body = '<div class="empty"><p class="muted">讀取中…</p></div>';
@@ -1584,11 +1667,11 @@ function homeBanners(lists) {
   return out.length ? '<div class="banners">' + out.join('') + '</div>' : '';
 }
 function emptyLists() {
-  return '<div class="empty reveal"><h3>還沒有要買的清單</h3><p class="muted">三步就能讓代買的人買對。</p>' +
-    '<ol class="steps"><li class="step"><b>1</b><strong>建好商品</strong><span>品牌、規格、照片、條碼，全家共用</span></li>' +
-    '<li class="step"><b>2</b><strong>開一張清單</strong><span>選店家，挑商品，填數量</span></li>' +
-    '<li class="step"><b>3</b><strong>傳給對方</strong><span>Email、複製文字或加到行事曆</span></li></ol>' +
-    '<div class="cta-row"><button class="btn btn-primary" data-act="new-list">新建清單</button><button class="btn btn-secondary" data-act="tour">看使用教學</button></div></div>';
+  return '<div class="empty reveal"><h3>還沒有要買的東西</h3><p class="muted">在上面打字就能加，例如「鮮奶 2」，或點一下常買的東西。會自動放進「' + QA_DEFAULT + '」。</p>' +
+    '<ol class="steps"><li class="step"><b>1</b><strong>想到就打</strong><span>一行字就好，不用先建清單</span></li>' +
+    '<li class="step"><b>2</b><strong>到店裡打勾</strong><span>往右滑＝買到了</span></li>' +
+    '<li class="step"><b>3</b><strong>順手拍一張</strong><span>下次誰去買都不會拿錯</span></li></ol>' +
+    '<div class="cta-row"><button class="btn btn-secondary" data-act="tour">看使用教學</button></div></div>';
 }
 function listCard(l) {
   const its = itemsOf(l._id), left = its.filter(i => i.state === 'todo').length;
@@ -1611,6 +1694,166 @@ function listCard(l) {
     '<div class="lc-foot"><span class="lc-faces" title="' + people + ' 人編輯">' + faces + '<small>' + people + ' 人編輯</small></span>' +
     '<span class="lc-tag">' + (all ? '全部買齊' : '還要買 ' + left + ' 項') + '</span></div></article>';
 }
+
+/* ── 一行輸入新增（2026-12）：打字或點常買，直接加進清單；細節之後在店裡再補 ── */
+const QA = { q: '', code: '' };
+const LS_QA = 'restock.qaTarget';
+const QA_DEFAULT = '家裡要買的';
+const QA_STARTERS = ['鮮奶', '雞蛋', '衛生紙', '吐司', '香蕉', '洗衣精', '垃圾袋', '礦泉水'];
+// 用關鍵字猜品類；順序有意義（醬油要先於油、水果要先於水、雞蛋要先於雞）
+const GUESS = [
+  ['toothpaste', /牙膏|牙刷|牙線|漱口/], ['shampoo', /洗髮|潤髮|護髮/], ['shower', /沐浴|香皂|肥皂|洗手乳|洗面/],
+  ['laundry', /洗衣|柔軟精|衣物/], ['dish', /洗碗|菜瓜布|洗潔精/], ['towel', /廚房紙巾|紙巾|擦手紙/],
+  ['tissue', /衛生紙|面紙|抽取|捲筒|濕紙巾/], ['trash', /垃圾/], ['wrap', /保鮮|鋁箔|夾鏈/], ['pad', /衛生棉|護墊|棉條/],
+  ['pet', /貓|狗|寵物|飼料/], ['battery', /電池/], ['yogurt', /優格|優酪|養樂多/], ['cheese', /起司|乳酪|芝士/],
+  ['milk', /鮮奶|牛奶|鮮乳|奶粉|保久乳/], ['bread', /吐司|麵包|貝果|饅頭|蛋糕|可頌/], ['frozen', /冷凍|水餃|餃子|冰淇淋|雪糕/],
+  ['egg', /蛋/], ['coffee', /咖啡|拿鐵|膠囊/],
+  ['fruit', /水果|香蕉|蘋果|芭樂|橘子|柳丁|葡萄|草莓|奇異果|西瓜|鳳梨|芒果|木瓜|梨|藍莓|檸檬/],
+  ['tea', /茶|飲料|可樂|汽水|果汁/], ['water', /水/], ['noodle', /麵|米粉|冬粉|烏龍/], ['oat', /燕麥|穀片|麥片|榖片/],
+  ['rice', /米/], ['soy', /醬|醋|鹽|糖|味噌|調味|胡椒/], ['oil', /油/],
+  ['meat', /肉|雞|豬|牛排|魚|蝦|培根|火腿|香腸/], ['veg', /菜|蔥|蒜|薑|番茄|蘿蔔|菇|豆腐|青椒|玉米|地瓜|馬鈴薯/],
+];
+function guessCat(name) { const s = String(name || ''); const g = GUESS.find(x => x[1].test(s)); return g ? g[0] : 'other'; }
+// 「鮮奶 2」「鮮奶x2」「2 鮮奶」→ { name, qty }
+function parseQA(raw) {
+  let s = String(raw || '').replace(/\s+/g, ' ').trim(), qty = 1, m;
+  if ((m = s.match(/^(.*?)\s*[x×X＊*]\s*(\d{1,2})$/)) || (m = s.match(/^(.*\S)\s+(\d{1,2})$/))) { s = m[1].trim(); qty = +m[2]; }
+  else if ((m = s.match(/^(\d{1,2})\s+(.+)$/))) { s = m[2].trim(); qty = +m[1]; }
+  return { name: s.slice(0, 40), qty: Math.max(1, Math.min(99, qty || 1)) };
+}
+function qaLists() {
+  return allLists().filter(l => listStatus(l) === 'active')
+    .sort((a, b) => (a.sample ? 1 : 0) - (b.sample ? 1 : 0) || (b.at || b.createdAt || 0) - (a.at || a.createdAt || 0));
+}
+function qaTargetId() {
+  if (VIEW === 'list' && CUR_LIST && D.lists[CUR_LIST] && listStatus(D.lists[CUR_LIST]) === 'active') return CUR_LIST;
+  const ls = qaLists(); let saved = null; try { saved = localStorage.getItem(LS_QA); } catch (e) { /* 忽略 */ }
+  if (saved && ls.some(l => l._id === saved)) return saved;
+  return ls.length ? ls[0]._id : null;
+}
+function qaEnsureList() {
+  const cur = qaTargetId(); if (cur) return cur;
+  const id = uid();
+  put('lists', id, { store: null, dueAt: null, title: QA_DEFAULT, remindAt: null, status: 'active', createdBy: ME || 'local', createdAt: Date.now(), sample: false });
+  addListMembers(id, []);
+  try { localStorage.setItem(LS_QA, id); } catch (e) { /* 忽略 */ }
+  return id;
+}
+// 每個商品被加進清單幾次、最近一次是什麼時候，用來排「常買」
+function prodStats() {
+  const st = {};
+  for (const k in D.items) { const it = D.items[k], s = st[it.productId] || (st[it.productId] = { n: 0, t: 0 }); s.n++; s.t = Math.max(s.t, it.createdAt || 0); }
+  return st;
+}
+function prodList() { return Object.keys(D.products).map(id => Object.assign({}, D.products[id], { _id: id })); }
+function freqProds(n) {
+  const st = prodStats();
+  return prodList().sort((a, b) => ((st[b._id] || {}).n || 0) - ((st[a._id] || {}).n || 0) || ((st[b._id] || {}).t || b.createdAt || 0) - ((st[a._id] || {}).t || a.createdAt || 0)).slice(0, n || 10);
+}
+function qaFind(name) {
+  const k = String(name || '').trim().toLowerCase(); if (!k) return null;
+  const st = prodStats();
+  const hits = prodList().filter(p => [p.name, (p.brand || '') + p.name, p.brand].some(x => String(x || '').toLowerCase() === k));
+  hits.sort((a, b) => ((st[b._id] || {}).t || 0) - ((st[a._id] || {}).t || 0));
+  return hits[0] || null;
+}
+function qaMatches(q) {
+  const k = String(q || '').trim().toLowerCase(); if (!k) return [];
+  const st = prodStats();
+  return prodList().filter(p => [p.name, p.brand, p.spec, p.barcode, catOf(p.cat).name].join(' ').toLowerCase().includes(k))
+    .sort((a, b) => ((st[b._id] || {}).n || 0) - ((st[a._id] || {}).n || 0)).slice(0, 5);
+}
+function qaAddProduct(pid, qty) {
+  if (!guard()) return;
+  const lid = qaEnsureList(), p = D.products[pid]; if (!p) return;
+  const store = (p.stores || [])[0] || 'other';
+  const ex = itemsOf(lid).find(i => i.productId === pid && itemStore(i) === store);
+  if (ex) setQty(ex._id, ex.qty + (qty || 1));
+  else put('items', uid(), { listId: lid, productId: pid, store, name: p.name || '', cat: p.cat || 'other', qty: qty || 1, state: 'todo', subbed: false, createdAt: Date.now(), sample: !!(D.lists[lid] || {}).sample });
+  toast('已加「' + p.name + '」' + (qty > 1 ? ' × ' + qty : '') + ' 到「' + ((D.lists[lid] || {}).title || QA_DEFAULT) + '」');
+}
+function qaAddText(raw) {
+  if (!guard()) return false;
+  const { name, qty } = parseQA(raw);
+  if (!name) { if (QA.code) toast('打個名字，這個條碼就會存起來'); return false; }
+  let p = QA.code ? null : qaFind(name), pid;
+  if (p) pid = p._id;
+  else {
+    pid = uid();
+    put('products', pid, { cat: guessCat(name), name, brand: '', spec: '', stores: [], itemNo: '', barcode: QA.code || '', sub: true, note: '', photo: '', tagPhoto: '', backPhoto: '', sample: false, createdAt: Date.now(), quick: true });
+  }
+  QA.code = '';
+  qaAddProduct(pid, qty);
+  return true;
+}
+function qaClear() { QA.q = ''; const i = $('#qa-in'); if (i) i.value = ''; const s = $('#qa-sug'); if (s) s.innerHTML = ''; }
+function qaSugHtml() {
+  const q = QA.q.trim(); if (!q) return '';
+  const { name, qty } = parseQA(q);
+  const ms = qaMatches(name);
+  const exact = ms.some(p => p.name.toLowerCase() === name.toLowerCase());
+  return ms.map(p => '<button type="button" data-act="qa-pick" data-pid="' + esc(p._id) + '" data-qty="' + qty + '"><span class="th">' + thumbInner(p) + '</span><span><b>' + esc(p.name) + '</b>' + (subLine(p) ? ' <small>' + subLine(p) + '</small>' : '') + '</span><span class="plus">＋</span></button>').join('') +
+    (exact || !name ? '' : '<button type="button" data-act="qa-new"><span class="th"><span class="mono">' + catIcon(guessCat(name)) + '</span></span><span>新增「<b>' + esc(name) + '</b>」' + (qty > 1 ? ' × ' + qty : '') + '</span><span class="plus">＋</span></button>');
+}
+function qaBox() {
+  if (!ready() || !CAN_WRITE) return '';
+  const tid = qaTargetId(), ls = qaLists(), inList = {};
+  if (tid) itemsOf(tid).forEach(i => { if (i.state === 'todo') inList[i.productId] = (inList[i.productId] || 0) + i.qty; });
+  let target;
+  if (VIEW === 'list') target = '';
+  else if (!tid) target = '<div class="qa-target">會加到新清單<b>「' + QA_DEFAULT + '」</b></div>';
+  else if (ls.length > 1) target = '<div class="qa-target"><span>加到</span><select id="qa-target" aria-label="加到哪張清單">' + ls.map(l => '<option value="' + esc(l._id) + '"' + (l._id === tid ? ' selected' : '') + '>' + esc(l.title) + '</option>').join('') + '</select></div>';
+  else target = '<div class="qa-target">加到<b>「' + esc(D.lists[tid].title) + '」</b></div>';
+  const fp = freqProds(10);
+  const chips = fp.length
+    ? fp.map(p => '<button type="button" class="freq-chip" data-act="qa-freq" data-pid="' + esc(p._id) + '"><span class="th">' + thumbInner(p) + '</span>' + esc(p.name) + (inList[p._id] ? '<span class="n">× ' + inList[p._id] + '</span>' : '') + '</button>').join('')
+    : QA_STARTERS.map(n => '<button type="button" class="freq-chip plain" data-act="qa-starter" data-name="' + esc(n) + '">＋ ' + esc(n) + '</button>').join('');
+  return '<form class="qa" id="qa-form" autocomplete="off" novalidate>' +
+    '<div class="qa-row"><input id="qa-in" enterkeyhint="done" placeholder="要買什麼？例：鮮奶 2" value="' + esc(QA.q) + '" aria-label="要買什麼" maxlength="44">' +
+    '<button type="button" class="qa-btn" data-act="qa-scan" aria-label="掃條碼加入"><svg viewBox="0 0 24 24"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M8 8v8M11 8v8M14 8v8M17 8v8"/></svg></button>' +
+    '<button type="submit" class="qa-btn go" aria-label="加入"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>' +
+    (QA.code ? '<p class="qa-pending">已掃到條碼 ' + esc(QA.code) + '，打個名字就存起來</p>' : '') +
+    target + '<div class="qa-sug" id="qa-sug">' + qaSugHtml() + '</div>' +
+    '<div class="freq"><h4>' + (fp.length ? '常買，點一下就加' : '還沒有常買的，先點幾個') + '</h4><div class="freq-row" id="qa-freq" data-keep-scroll>' + chips + '</div></div></form>';
+}
+function qaFocus() {
+  const tid = qaTargetId();
+  if (VIEW !== 'lists' && !(VIEW === 'list' && tid === CUR_LIST)) goView('lists');
+  closeSheet(true);
+  setTimeout(() => { const i = $('#qa-in'); if (i) { i.scrollIntoView({ block: 'center', behavior: 'smooth' }); i.focus({ preventScroll: true }); } }, 60);
+}
+async function qaScan() {
+  if (!guard()) return;
+  const done = code => {
+    code = cleanCode(code || ''); if (!code) return;
+    const p = prodList().find(x => cleanCode(x.barcode || '') === code);
+    if (p) { qaAddProduct(p._id, 1); return; }
+    QA.code = code; render(); qaFocus(); toast('新條碼，打個名字就存起來', 3500);
+  };
+  const r = await liveScan();
+  if (r.code) { done(r.code); return; }
+  if (r.cancel) return;
+  pickFile(async f => {
+    toast('辨識條碼中…', 6000);
+    let code = null; try { code = await decodeBarcode(f); } catch (e) { code = null; }
+    if (code) done(code); else toast('讀不到條碼，靠近一點再拍一次，或直接打字。', 4500);
+  });
+}
+
+/* ── 在店裡打勾買到時，順手補照片和條碼（不擋路，可略過） ── */
+let CAP = null; const CAP_ASKED = new Set();
+function maybeAskCapture(pid) {
+  const p = D.products[pid];
+  if (!p || p.sample || p.noAsk || p.photo || p.barcode || CAP_ASKED.has(pid) || !CAN_WRITE) return;
+  CAP_ASKED.add(pid); CAP = { pid };
+}
+function capHtml() {
+  if (!CAP) return '';
+  const p = D.products[CAP.pid]; if (!p || p.photo || p.barcode) { CAP = null; return ''; }
+  return '<div class="cap" role="status"><span class="th">' + thumbInner(p) + '</span><div class="cap-text"><strong>買到「' + esc(p.name) + '」了，拍一下？</strong><small>存張照片或條碼，下次誰去買都不會拿錯</small></div>' +
+    '<div class="cap-acts"><button class="btn btn-sm btn-primary" data-act="cap-photo">拍照</button><button class="btn btn-sm btn-secondary" data-act="cap-scan">掃條碼</button><button class="btn btn-sm btn-secondary" data-act="cap-edit">補品牌</button><button class="btn-link" data-act="cap-skip">略過</button><button class="btn-link" data-act="cap-never">這項不用問</button></div></div>';
+}
+function capSaveCode(pid, code) { code = cleanCode(code || ''); if (!code || !D.products[pid]) return false; patch('products', pid, { barcode: code }); return true; }
 
 /* ── 清單詳情 ── */
 // 清單頁有兩種：採買模式（預設，像待辦清單）和編輯模式（原本的完整畫面）
@@ -1660,11 +1903,13 @@ function viewShop(l, st, its, locked, todo, out, bought, pct) {
     '<h1 class="list-title' + R(1) + '">' + esc(l.title) + '</h1>' +
     '<p class="hero-status' + R(2) + '">' + (l.dueAt ? fmtDue(l.dueAt) + ' 前買好・' : '') + '已買 ' + bought.length + ' / ' + its.length + (out.length ? '・沒買到 ' + out.length : '') + '</p>' +
     '<div class="progress shop-prog" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' +
-    '</div></section><section class="band alt"><div class="wrap">' + listBanner(l, st, its);
-  if (!its.length) return h + '<div class="items-empty">還沒有商品，按「編輯」加要買的東西。' + (locked ? '' : '<div class="cta-row" style="justify-content:center;margin-top:12px"><button class="btn btn-primary" data-act="pick">加商品</button></div>') + '</div></div></section>';
+    (locked ? '' : qaBox()) +
+    (its.length ? '<div class="shop-share"><button class="btn btn-sm btn-secondary" data-act="share-list">告訴對方要買什麼</button></div>' : '') +
+    '</div></section><section class="band alt"><div class="wrap">' + listBanner(l, st, its) + (locked ? '' : capHtml());
+  if (!its.length) return h + '<div class="items-empty">還沒有東西，在上面打字或點常買的就能加。</div></div></section>';
   if (!locked && todo.length) h += '<p class="swipe-hint">往右滑＝買到了・往左滑＝沒買到・點一下看照片和條碼</p>';
   const sts = []; todo.forEach(i => { const x = itemStore(i); if (!sts.includes(x)) sts.push(x); });
-  h += sts.map(x => { const g = todo.filter(i => itemStore(i) === x); return '<h3 class="store-sub">' + esc(storeOf(x).name) + '<span class="count">' + g.length + '</span></h3><div class="srows">' + g.map(it => shopRow(it, locked)).join('') + '</div>'; }).join('');
+  h += sts.map(x => { const g = todo.filter(i => itemStore(i) === x); return '<h3 class="store-sub">' + esc(sts.length === 1 && x === 'other' ? '要買' : storeOf(x).name) + '<span class="count">' + g.length + '</span></h3><div class="srows">' + g.map(it => shopRow(it, locked)).join('') + '</div>'; }).join('');
   if (!todo.length && !locked) h += '<div class="items-empty">全部處理完了。按下方「載具」或「完成」結帳。</div>';
   if (out.length) h += '<h3 class="store-sub">沒買到<span class="count">' + out.length + '</span></h3><div class="srows">' + out.map(it => shopRow(it, locked)).join('') + '</div>';
   if (bought.length) h += '<h3 class="store-sub">已買<span class="count">' + bought.length + '</span></h3><div class="srows">' + bought.map(it => shopRow(it, locked)).join('') + '</div>';
@@ -1699,6 +1944,7 @@ function markBought(id) {
   const it = D.items[id]; if (!it) return;
   const next = it.state === 'bought' ? 'todo' : 'bought';
   patch('items', id, { state: next, subbed: false, why: null });
+  if (next === 'bought') maybeAskCapture(it.productId); else if (CAP && CAP.pid === it.productId) CAP = null;
   if (next === 'bought') { const rest = itemsOf(it.listId).filter(i => i._id !== id && i.state === 'todo').length; if (!rest) toast('都處理完了，按下方「載具」或「完成」結帳'); }
 }
 function listBanner(l, st, its) {
@@ -1832,10 +2078,10 @@ function viewProducts() {
   const total = Object.keys(D.products).length;
   const counts = {}; for (const k in D.products) { const c = D.products[k].cat; counts[c] = (counts[c] || 0) + 1; }
   let h = '<section class="band hero sm"><div class="wrap">' +
-    '<h1 class="hero-title' + R() + '">商品</h1>' +
+    '<h1 class="hero-title' + R() + '">常買商品</h1>' +
     '<p class="tagline' + R(1) + '">哪個牌子、什麼規格，拍張照存起來。</p>' +
     '<p class="hero-status' + R(2) + '">' + (ready() ? total + ' 項商品，全家共用' : '讀取中…') + '</p>' +
-    '<div class="cta-row' + R(2) + '"><button class="btn btn-primary" data-act="new-product">新增商品</button></div></div></section>';
+    '<div class="cta-row' + R(2) + '"><button class="btn btn-primary" data-act="new-product">新增商品</button><button class="btn-link" data-go="history">購買紀錄 ›</button></div></div></section>';
   h += '<section class="band tight"><div class="wrap"><div class="filter-row">' +
     '<input type="search" id="pd-q" placeholder="搜尋品名、品牌、條碼" value="' + esc(PF.q) + '" aria-label="搜尋商品" autocomplete="off">' +
     '<div class="chips" role="group" aria-label="店家">' + [{ id: 'all', name: '全部店家' }].concat(STORES).map(s => '<button class="chip" data-act="pf-store" data-store="' + s.id + '" aria-pressed="' + (PF.store === s.id) + '">' + s.name + '</button>').join('') + '</div></div>' +
@@ -2016,8 +2262,8 @@ function openNewList(pid) {
     title: '新建清單',
     focusFirst: true,
     html: '<form id="nl-form" class="form" novalidate>' +
-      '<label class="field"><span>1　名稱</span><input id="nl-title" placeholder="例：聚會、10/28 補貨" maxlength="30" autocomplete="off"></label>' +
-      '<label class="field"><span>2　什麼時候要買好</span><input type="date" id="nl-due" aria-label="期限"></label>' +
+      '<label class="field"><span>1　名稱</span><input id="nl-title" placeholder="不填就叫「' + QA_DEFAULT + '」" maxlength="30" autocomplete="off"></label>' +
+      '<label class="field"><span>2　什麼時候要買好（選填）</span><input type="date" id="nl-due" aria-label="期限"></label>' +
       '<div class="field"><span>3　要不要提醒</span><div class="seg" role="group"><button type="button" data-act="nl-remind" data-v="0" aria-pressed="true">不用提醒</button><button type="button" data-act="nl-remind" data-v="1" aria-pressed="false">要提醒</button></div>' +
       '<div id="nl-remind-wrap" hidden style="margin-top:10px"><input type="datetime-local" id="nl-remind" aria-label="提醒時間"><div class="chips" style="margin-top:8px">' + presets().map(p => '<button type="button" class="chip" data-act="nl-preset" data-ts="' + p[1] + '">' + p[0] + '</button>').join('') + '</div></div></div>' +
       (MODE === 'cloud' ? '<div class="field"><span>4　邀請一起編輯（選填）</span><div class="field-row"><input id="nl-inv-email" type="email" placeholder="對方的 Email" autocomplete="off"><input id="nl-inv-name" placeholder="名字，例如：老婆" maxlength="20" autocomplete="off"></div><button type="button" class="btn btn-secondary btn-sm" data-act="nl-inv-add" style="justify-self:start;margin-top:8px">＋ 加入</button><div class="chips" id="nl-invs" style="margin-top:8px"></div><p class="help">之後也可以在清單最下面再邀請別人。</p></div>' : '') +
@@ -2026,14 +2272,13 @@ function openNewList(pid) {
   });
 }
 function createList() {
-  const title = ($('#nl-title').value || '').trim();
-  if (!title) { toast('請填名稱，例如「聚會」'); $('#nl-title').focus(); return; }
+  const title = ($('#nl-title').value || '').trim() || QA_DEFAULT;
   const dueAt = fromDateInput($('#nl-due').value);
-  if (!dueAt) { toast('請選什麼時候要買好'); $('#nl-due').focus(); return; }
   const remindAt = NL.remind ? fromLocalInput($('#nl-remind').value) : null;
   if (NL.remind && !remindAt) { toast('請選提醒時間，或改成「不用提醒」'); $('#nl-remind').focus(); return; }
   const id = uid();
   const pe = $('#nl-inv-email'); if (pe && validEmail(pe.value)) nlAddInvite();
+  try { localStorage.setItem(LS_QA, id); } catch (e) { /* 忽略 */ }
   put('lists', id, { store: null, dueAt, title: title.slice(0, 30), remindAt, status: 'active', createdBy: ME || 'local', createdAt: Date.now(), sample: false });
   addListMembers(id, NL.invites);
   closeSheet(true);
@@ -2191,7 +2436,7 @@ function openEditor(pid, opts) {
       '<div><div class="photo-frame" id="ed-photo">' + edPhoto(d.photo, d.cat) + '</div><div class="photo-acts"><button type="button" class="btn btn-primary btn-sm" data-act="ed-photo">' + (d.photo ? '換一張照片' : '拍照或選照片') + '</button><button type="button" class="btn-link" data-act="ed-photo-clear" id="ed-photo-clear"' + (d.photo ? '' : ' hidden') + '>移除照片</button></div></div>' +
       '<div id="ed-hint"></div>' +
       '<label class="field"><span>品類</span><select id="ed-cat"><option value="">選一個品類</option>' + CATS.map(c => '<option value="' + c.id + '"' + (d.cat === c.id ? ' selected' : '') + '>' + c.name + '</option>').join('') + '</select></label>' +
-      '<label class="field" id="ed-name-wrap"' + (d.cat === 'other' ? '' : ' hidden') + '><span>品名（「其他」類才需要填）</span><input id="ed-name" value="' + esc(d.cat === 'other' ? d.name : '') + '" placeholder="例：燈泡、拖把" maxlength="40" autocomplete="off"></label>' +
+      '<label class="field" id="ed-name-wrap"><span>品名</span><input id="ed-name" value="' + esc(d.name || '') + '" placeholder="例：鮮奶、燈泡" maxlength="40" autocomplete="off"></label>' +
       '<div class="field-row"><label class="field"><span>品牌或品名</span><input id="ed-brand" value="' + esc(d.brand) + '" placeholder="例：Kirkland、拿鐵" maxlength="40" autocomplete="off"></label>' +
       '<label class="field"><span>規格</span><select id="ed-size"><option value="">不指定</option>' + SIZES.map(s => '<option value="' + s + '"' + (specSel === s ? ' selected' : '') + '>' + s + '</option>').join('') + '</select></label></div>' +
       '<label class="field" id="ed-spec-wrap"' + (specSel === '其他' ? '' : ' hidden') + '><span>其他規格</span><input id="ed-spec" value="' + esc(specSel === '其他' ? d.spec : '') + '" placeholder="例：' + esc(hint) + '" maxlength="40" autocomplete="off"></label>' +
@@ -2234,13 +2479,12 @@ function bcHelp0() {
 function saveEditor() {
   if (!ED) return;
   const d = ED.d;
-  d.cat = $('#ed-cat').value; d.name = d.cat === 'other' ? $('#ed-name').value.trim() : catOf(d.cat).name; d.brand = $('#ed-brand').value.trim(); const sz = $('#ed-size').value; d.spec = sz === '其他' ? $('#ed-spec').value.trim() : sz;
+  const nm = $('#ed-name').value.trim(); d.cat = $('#ed-cat').value || (nm ? guessCat(nm) : ''); d.name = nm || (d.cat && d.cat !== 'other' ? catOf(d.cat).name : ''); d.brand = $('#ed-brand').value.trim(); const sz = $('#ed-size').value; d.spec = sz === '其他' ? $('#ed-spec').value.trim() : sz;
   d.itemNo = cleanCode($('#ed-itemno').value); d.barcode = cleanCode($('#ed-barcode').value); d.note = $('#ed-note').value.trim();
-  if (!d.cat) { toast('請先選品類'); $('#ed-cat').focus(); return; }
-  if (!d.name) { toast('「其他」類請填品名'); $('#ed-name').focus(); return; }
+  if (!d.name) { toast('請填品名'); $('#ed-name').focus(); return; }
   if (!d.stores.includes('costco')) { d.itemNo = ''; d.tagPhoto = ''; }
   const id = ED.pid || uid();
-  const body = { cat: d.cat, name: d.name, brand: d.brand, spec: d.spec, stores: d.stores, itemNo: d.itemNo, barcode: d.barcode, sub: !!d.sub, note: d.note, photo: d.photo || '', tagPhoto: d.tagPhoto || '', backPhoto: d.backPhoto || '', sample: !!d.sample, createdAt: d.createdAt || Date.now() };
+  const body = { cat: d.cat, name: d.name, noAsk: !!d.noAsk, quick: !!d.quick, brand: d.brand, spec: d.spec, stores: d.stores, itemNo: d.itemNo, barcode: d.barcode, sub: !!d.sub, note: d.note, photo: d.photo || '', tagPhoto: d.tagPhoto || '', backPhoto: d.backPhoto || '', sample: !!d.sample, createdAt: d.createdAt || Date.now() };
   put('products', id, body);
   // 同步清單項目上的名稱，避免商品被刪後紀錄只剩「已刪除的商品」
   Object.keys(D.items).forEach(k => { const it = D.items[k]; if (it.productId === id && (it.name !== body.name || it.cat !== body.cat) && listStatus(D.lists[it.listId]) === 'active') patch('items', k, { name: body.name, cat: body.cat }); });
@@ -2379,21 +2623,19 @@ function tourScenes() {
   const row = (id, name, sub, k) => '<div class="tp-row" data-k="' + k + '">' + (k ? '<span class="tp-check">✓</span>' : '') + '<span class="tp-th">' + catIcon(id) + '</span><div><b>' + name + '</b><div class="tp-sub">' + sub + '</div></div></div>';
   const milk = esc(catOf('milk').name), costco = esc(storeOf('costco').name);
   return [
-    { t: '建立購物清單', d: '按「新建清單」，取個名字、選好什麼時候要買好。全家打開都看得到同一張。', len: 6800,
-      html: '<div class="tp-top"><b>待採買</b></div><p class="tp-empty" data-k="empty">目前沒有要買的東西。</p>' +
-        '<div class="tp-card" data-k="card" hidden><b>週末補貨</b><span class="tp-sub">週六前要買好</span><em>還要買 0 項</em></div>' +
-        '<span class="tp-btn" data-k="new">新建清單</span>' +
-        '<div class="tp-sheet" data-k="sheet"><strong>新建清單</strong><span class="tp-lab">名稱<span class="tp-in" data-k="title"></span></span>' +
-        '<span class="tp-lab">什麼時候要買好<span class="tp-in" data-k="due"></span></span><span class="tp-btn" data-k="ok">建立清單</span></div>',
-      steps: [[600, 'tap', 'new'], [1000, 'on', 'sheet'], [1600, 'tap', 'title'], [1900, 'type', 'title', '週末補貨'], [3000, 'tap', 'due'], [3400, 'type', 'due', '這週六'], [4300, 'tap', 'ok'], [4700, 'off', 'sheet'], [4800, 'hide', 'empty'], [4800, 'show', 'card']] },
-    { t: '加要買的東西', d: '按「加商品」挑品類，加進清單；數量用＋－調整，也能指定要去哪家店買。', len: 6400,
-      html: '<div class="tp-top"><b>週末補貨</b><small>週六前要買好</small></div><p class="tp-empty" data-k="empty">還沒有商品，按「加商品」開始挑。</p>' +
-        '<div class="tp-row" data-k="row" hidden><span class="tp-th">' + catIcon('milk') + '</span><div><b>' + milk + '</b><div class="tp-sub">' + costco + '</div></div><span class="tp-qty"><i>−</i><span data-k="qty">1</span><i data-k="plus">＋</i></span></div>' +
-        '<span class="tp-btn" data-k="add">加商品</span><span class="tp-toast" data-k="toast">已加進清單</span>' +
-        '<div class="tp-sheet" data-k="sheet"><strong>挑一個品類</strong><div class="tp-cats">' + cat('milk', 'c1') + cat('egg', 'c2') + cat('bread', 'c3') + cat('tissue', 'c4') + cat('water', 'c5') + cat('fruit', 'c6') + '</div></div>',
-      steps: [[600, 'tap', 'add'], [1000, 'on', 'sheet'], [1900, 'tap', 'c1'], [2200, 'on', 'c1'], [2800, 'off', 'sheet'], [2900, 'hide', 'empty'], [2900, 'show', 'row'], [2900, 'on', 'toast'], [4000, 'off', 'toast'], [4300, 'tap', 'plus'], [4600, 'set', 'qty', '2']] },
-    { t: '讓東西買得更精確', d: '幫商品拍張照片，會自動讀出條碼；再補上品牌和規格，代買的人就不會買錯。', len: 7400,
-      html: '<div class="tp-top"><b>新增商品</b></div>' +
+    { t: '想到就打一行', d: '在最上面打「鮮奶 2」按＋，就加進「家裡要買的」。不用先建清單，也不用選品類。', len: 5600,
+      html: '<div class="tp-top"><b>購清楚</b></div><span class="tp-lab">要買什麼？<span class="tp-in" data-k="q"></span></span>' +
+        '<span class="tp-btn" data-k="add">＋ 加入</span><p class="tp-empty" data-k="empty">還沒有要買的東西。</p>' +
+        '<div class="tp-row" data-k="row" hidden><span class="tp-th">' + catIcon('milk') + '</span><div><b>鮮奶 × 2</b><div class="tp-sub">家裡要買的</div></div></div>' +
+        '<span class="tp-toast" data-k="toast">已加「鮮奶」× 2</span>',
+      steps: [[600, 'tap', 'q'], [900, 'type', 'q', '鮮奶 2'], [2400, 'tap', 'add'], [2800, 'hide', 'empty'], [2800, 'show', 'row'], [2800, 'on', 'toast'], [4200, 'off', 'toast']] },
+    { t: '常買的點一下就加', d: '買過的東西會排在「常買」，點一下就加一個，再點一次變兩個。', len: 4800,
+      html: '<div class="tp-top"><b>常買，點一下就加</b></div><div class="tp-cats">' + cat('milk', 'c1') + cat('egg', 'c2') + cat('tissue', 'c3') + cat('bread', 'c4') + '</div>' +
+        '<div class="tp-row" data-k="row" hidden><span class="tp-th">' + catIcon('egg') + '</span><div><b>' + esc(catOf('egg').name) + ' × 1</b><div class="tp-sub">家裡要買的</div></div></div>' +
+        '<span class="tp-toast" data-k="toast">已加「' + esc(catOf('egg').name) + '」</span>',
+      steps: [[700, 'tap', 'c2'], [1000, 'on', 'c2'], [1100, 'show', 'row'], [1100, 'on', 'toast'], [2600, 'off', 'toast'], [2800, 'off', 'c2']] },
+    { t: '買到時順手拍一張', d: '在店裡打勾買到時，會問你要不要拍照；照片會自動讀出條碼，下次誰去買都不會拿錯。', len: 7400,
+      html: '<div class="tp-top"><b>買到了，拍一下？</b></div>' +
         '<div class="tp-photo" data-k="photo">' + catIcon('photo') + '<span>拍商品照片</span><i class="tp-flash" data-k="flash"></i></div>' +
         '<div class="tp-bc" data-k="bc" hidden><i></i><span>4710000000004</span><b>✓ 從照片讀到條碼</b></div>' +
         '<span class="tp-lab">品牌<span class="tp-in" data-k="brand"></span></span><span class="tp-lab">規格<span class="tp-in" data-k="spec"></span></span>' +
@@ -2525,6 +2767,38 @@ const ACT = {
     '<button class="buy-row" data-act="new-list"><span><strong>購物清單</strong><small>這次要買什麼、什麼時候買好、找誰一起買</small></span><span aria-hidden="true">›</span></button>' +
     '<button class="buy-row" data-act="new-product"><span><strong>商品</strong><small>拍照、條碼、品牌和規格，存起來下次直接挑</small></span><span aria-hidden="true">›</span></button></div>' }),
   'tour': () => openTour(),
+  'qa-focus': () => qaFocus(),
+  'qa-scan': () => qaScan(),
+  'qa-new': () => { if (qaAddText(QA.q)) qaClear(); },
+  'qa-pick': a => { qaAddProduct(a.dataset.pid, +a.dataset.qty || 1); qaClear(); },
+  'qa-freq': a => qaAddProduct(a.dataset.pid, 1),
+  'qa-starter': a => qaAddText(a.dataset.name),
+  'share-list': () => {
+    const l = D.lists[CUR_LIST]; if (!l) return;
+    const text = listText(Object.assign({}, l, { _id: CUR_LIST }));
+    if (navigator.share) navigator.share({ title: l.title, text }).catch(() => {}); else copyText(text);
+  },
+  'cap-skip': () => { CAP = null; render(); },
+  'cap-never': () => { const pid = CAP && CAP.pid; CAP = null; if (pid && D.products[pid]) { patch('products', pid, { noAsk: true }); toast('好，這項以後不問'); } else render(); },
+  'cap-edit': () => { const pid = CAP && CAP.pid; CAP = null; if (pid && D.products[pid]) openEditor(pid, {}); },
+  'cap-photo': () => { const pid = CAP && CAP.pid; if (!pid) return; pickFile(async f => {
+    toast('處理照片中…', 6000);
+    let url; try { url = await compressImage(f, 720, 110000); } catch (e) { toast('這張照片讀不了，換一張試試', 3500); return; }
+    if (!D.products[pid]) return;
+    patch('products', pid, { photo: url }); CAP = null;
+    let code = null; try { code = await decodeBarcode(f); } catch (e) { code = null; }
+    if (code && capSaveCode(pid, code)) toast('✓ 照片存好了，也讀到條碼 ' + code, 3500); else toast('照片存好了');
+  }); },
+  'cap-scan': async () => {
+    const pid = CAP && CAP.pid; if (!pid) return;
+    const r = await liveScan();
+    if (r.code) { if (capSaveCode(pid, r.code)) { CAP = null; toast('✓ 條碼存好了 ' + r.code); } return; }
+    if (r.cancel) return;
+    pickFile(async f => {
+      let code = null; try { code = await decodeBarcode(f); } catch (e) { code = null; }
+      if (code && capSaveCode(pid, code)) { CAP = null; toast('✓ 條碼存好了 ' + code); } else toast('讀不到條碼，靠近一點再拍一次。', 4000);
+    });
+  },
   'feedback': () => openFeedback(),
   'fb-kind': a => { $$('[data-act="fb-kind"]').forEach(b => b.setAttribute('aria-pressed', b === a)); },
   'tour-go': a => tourGo(+a.dataset.i),
@@ -2783,7 +3057,8 @@ overlayRoot.addEventListener('touchend', e => {
 }, { passive: true });
 document.addEventListener('input', e => {
   const t = e.target;
-  if (t.id === 'pd-q') { PF.q = t.value; const r = $('#pd-results'); if (r) r.innerHTML = productResults(); }
+  if (t.id === 'qa-in') { QA.q = t.value; const sg = $('#qa-sug'); if (sg) sg.innerHTML = qaSugHtml(); }
+  else if (t.id === 'pd-q') { PF.q = t.value; const r = $('#pd-results'); if (r) r.innerHTML = productResults(); }
   else if (t.id === 'pk-q' && PK) { PK.q = t.value; SHEET && SHEET.rerender && SHEET.rerender(); }
   else if (t.id === 'ed-barcode') bcHelp();
   else if (t.id === 'me-carrier' || t.id === 'sh-carrier') {
@@ -2793,15 +3068,17 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', e => {
   const t = e.target;
-  if (t.id === 'list-due') { const ts = fromDateInput(t.value); patch('lists', CUR_LIST, { dueAt: ts }); if (ts) toast('期限：' + fmtDue(ts)); }
+  if (t.id === 'qa-target') { try { localStorage.setItem(LS_QA, t.value); } catch (e) { /* 忽略 */ } render(); }
+  else if (t.id === 'list-due') { const ts = fromDateInput(t.value); patch('lists', CUR_LIST, { dueAt: ts }); if (ts) toast('期限：' + fmtDue(ts)); }
   else if (t.id === 'list-remind') { const ts = fromLocalInput(t.value); patch('lists', CUR_LIST, { remindAt: ts }); if (ts) toast('提醒時間：' + fmtRemind(ts)); }
   else if (t.id === 'pk-all' && PK) { PK.all = t.checked; SHEET && SHEET.rerender && SHEET.rerender(); }
   else if (t.id === 'ed-size' && ED) { $('#ed-spec-wrap').hidden = t.value !== '其他'; if (t.value === '其他') $('#ed-spec').focus(); }
-  else if (t.id === 'ed-cat' && ED) { ED.d.cat = t.value; $('#ed-name-wrap').hidden = t.value !== 'other'; const s = $('#ed-spec'); if (s) s.placeholder = '例：' + catOf(t.value).hint; if (!ED.d.photo) $('#ed-photo').innerHTML = edPhoto('', t.value); }
+  else if (t.id === 'ed-cat' && ED) { const nmi = $('#ed-name'), oldN = ED.d.cat ? catOf(ED.d.cat).name : ''; if (nmi && (!nmi.value.trim() || nmi.value.trim() === oldN)) nmi.value = t.value && t.value !== 'other' ? catOf(t.value).name : ''; ED.d.cat = t.value; const s = $('#ed-spec'); if (s) s.placeholder = '例：' + catOf(t.value).hint; if (!ED.d.photo) $('#ed-photo').innerHTML = edPhoto('', t.value); }
 });
 document.addEventListener('submit', e => {
   const f = e.target; e.preventDefault();
-  if (f.id === 'nl-form') createList();
+  if (f.id === 'qa-form') { const i = $('#qa-in'); if (i && qaAddText(i.value)) qaClear(); }
+  else if (f.id === 'nl-form') createList();
   else if (f.id === 'fb-form') sendFeedback();
   else if (f.id === 'ed-form') saveEditor();
   else if (f.id === 'login-form') {
