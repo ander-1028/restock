@@ -771,6 +771,31 @@ main.has-cobar ~ .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
 @media (prefers-reduced-motion:reduce){.ctx-ghost,.ctx-menu,.ctx-alert{animation:none}}
 .sheet .qa{margin:0;max-width:none;background:none;border:0;box-shadow:none;padding:0}
 .add-more{display:flex;gap:18px;flex-wrap:wrap;margin:16px 2px 4px}
+
+/* ── 補貨週期（2026-12） ── */
+.rs-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px 6px;margin:0 0 28px}
+.rs-head{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-bottom:6px}
+.rs-head .dot{width:10px;height:10px;border-radius:50%;background:var(--warn);flex:none}
+.rs-head div{flex:1 1 180px;min-width:0}
+.rs-head strong{display:block;font-size:17px;font-weight:600}
+.rs-head small{display:block;font-size:13px;color:var(--fg-2)}
+.rs-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line-soft)}
+.rs-row .th{width:44px;height:44px;border-radius:12px}
+.rs-txt{flex:1;min-width:0}
+.rs-txt b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rs-txt small{display:block;font-size:13px;color:var(--fg-2)}
+.rs-txt small.late{color:var(--warn)}
+.rs-acts{display:flex;align-items:center;gap:4px;flex:none}
+.rs-more{min-width:36px;min-height:36px;border-radius:50%;font-size:20px;line-height:1;color:var(--fg-2);background:none}
+.rs-more:hover{background:var(--tile)}
+.rs-foot{padding:8px 0 10px;border-top:1px solid var(--line-soft)}
+.pc-cyc{display:block;font-size:13px;color:var(--fg-2);margin-top:4px;font-variant-numeric:tabular-nums}
+.pc-cyc.late{color:var(--warn);font-weight:600}
+.cyc-now{margin:0 0 10px}
+.cyc-now small{display:block;color:var(--fg-2);font-size:13px;margin-top:2px}
+.cyc-custom{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.cyc-custom input{width:86px;min-height:36px}
+.cyc-links{display:flex;gap:8px 14px;flex-wrap:wrap;margin-top:10px}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -792,7 +817,7 @@ main.has-cobar ~ .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
   </div>
 </header>
 <main id="app"></main>
-<footer class="foot"><div class="wrap"><p>購清楚・版本 2.5（長按選單、新增置中、修好新增）</p><p id="foot-mode">正在連線…</p></div></footer>
+<footer class="foot"><div class="wrap"><p>購清楚・版本 2.6（補貨週期提醒）</p><p id="foot-mode">正在連線…</p></div></footer>
 <div class="cobar" id="cobar" hidden></div>
 <div id="sheet-root"></div>
 <div id="overlay-root"></div>
@@ -838,6 +863,14 @@ var EN = {
   '30cm × 2 捲': '30cm × 2 rolls', '1L 壓頭': '1L pump', '160g × 4 條': '160g × 4 tubes', '日用 23cm': 'Day use 23cm', '貓砂 10L': 'Cat litter 10L',
   '3 號 × 40 顆': 'AA × 40', '寫清楚規格': 'Write the exact size',
   // 時間
+  '該補貨了': 'Time to restock', '照你們平常多久買一次推算的，家裡每個人都看得到': 'Based on how often you buy things. Everyone at home sees this.', '全部加到清單': 'Add all to list',
+  '設定每': 'set to every', '目前看來約每': 'so far about every', '約每': 'about every', '天買一次': 'days', '已經超過': 'overdue by', '天': 'days', '今天差不多該買了': 'Due about today', '明天差不多該買了': 'Due about tomorrow',
+  '大約': 'in about', '天後要買': 'days', '更多': 'More', '已經買了': 'Already bought', '不是用購清楚買的，從今天重新算': 'Bought outside the app. Count from today.', '過兩天再提醒': 'Remind me in 2 days',
+  '家裡還有，晚一點再說': 'Still have some. Later.', '改補貨週期': 'Change restock cycle', '自己設定幾天買一次，或關掉提醒': 'Set how often, or turn reminders off', '上次買是': 'Last bought', '補貨週期': 'Restock cycle',
+  '不提醒': 'No reminders', '買過': 'Bought', '次': 'times', '還沒買過': 'Not bought yet', '依': 'From', '次購買紀錄算的': 'purchases', '上次': 'Last', '下次大約': 'next around', '還沒買過，買到第一次後開始算': 'Not bought yet. Counting starts after the first purchase.',
+  '買過 1 次': 'Bought once', '再買一次就算得出多久買一次，也可以直接設定': 'Buy it once more to work out the cycle, or set it yourself', '清單打勾買到後就會開始算，也可以直接設定': 'Counting starts when you tick it off a list, or set it yourself',
+  '自動': 'Auto', '每週': 'Weekly', '每 2 週': 'Every 2 weeks', '每月': 'Monthly', '每 2 個月': 'Every 2 months', '或每': 'or every', '設定': 'Set', '已經買了（不是用購清楚買的）': 'Already bought (outside the app)',
+  '下次補貨加到行事曆': 'Add next restock to calendar', '下次': 'next', '該補了': 'due', '還有': 'plus', '項，到常買看 ›': 'more in Usuals ›', '幾天買一次': 'How many days', '哪個牌子、什麼規格、多久買一次，都記在這裡。': 'Brand, size and how often you buy it, all in one place.',
   '今天': 'Today', '今晚 8 點': 'Tonight 8 pm', '明晚 8 點': 'Tomorrow 8 pm', '明早 10 點': 'Tomorrow 10 am', '週六早上 10 點': 'Saturday 10 am',
   '期限': 'Due', '已經過了': 'already passed', '提醒時間': 'Reminder', '還沒選店家': 'No store yet',
   // 規格
@@ -1675,7 +1708,7 @@ function viewLists() {
   if (!ready()) body = '<div class="empty"><p class="muted">讀取中…</p></div>';
   else if (!active.length) body = emptyLists();
   else body = '<div class="list-grid">' + active.map(listCard).join('') + '</div>';
-  h += '<section class="band alt"><div class="wrap">' + homeBanners(lists) + '<h2 class="section-title reveal">待採買</h2>' + body + '</div></section>';
+  h += '<section class="band alt"><div class="wrap">' + restockCard() + homeBanners(lists) + '<h2 class="section-title reveal">待採買</h2>' + body + '</div></section>';
   return h;
 }
 function sumCard(active) {
@@ -1701,6 +1734,144 @@ function homeBanners(lists) {
     }
   });
   return out.length ? '<div class="banners">' + out.join('') + '</div>' : '';
+}
+/* ── 補貨週期（2026-12）：從購買紀錄算出每樣東西多久買一次，快到時首頁提醒，全家看到同一份 ──
+   買到的時間：清單完成的時間（notifyAt），清單還沒結帳就用打勾的時間（boughtAt，舊資料用 at）。
+   同一樣東西 1 天內買好幾次算 1 次。週期＝最近 5 次間隔的中位數；手動設定（cycleDays）優先，cycleOff＝不提醒。
+   不是用購清楚買的，按「已經買了」記在商品的 extraBuys。全部存在商品和項目原本的 jsonb，不改資料表。 */
+const DAY = 864e5;
+const CYC_PRESETS = [[7, '每週'], [14, '每 2 週'], [30, '每月'], [60, '每 2 個月']];
+function buyTimes() {
+  const by = {};
+  const add = (pid, t) => { if (pid && t) (by[pid] = by[pid] || []).push(+t); };
+  for (const k in D.items) {
+    const it = D.items[k]; if (it.state !== 'bought' || it.sample) continue;
+    const l = D.lists[it.listId];
+    add(it.productId, l && listStatus(l) === 'done' ? (l.notifyAt || l.checkoutAt || it.boughtAt || it.at) : (it.boughtAt || it.at));
+  }
+  for (const pid in D.products) (D.products[pid].extraBuys || []).forEach(t => add(pid, t));
+  for (const pid in by) {
+    const out = [];
+    by[pid].sort((a, b) => a - b).forEach(t => { if (!out.length || t - out[out.length - 1] > DAY) out.push(t); else out[out.length - 1] = t; });
+    by[pid] = out;
+  }
+  return by;
+}
+function dayStart(ms) { const d = new Date(ms); d.setHours(0, 0, 0, 0); return d.getTime(); }
+function cycleOf(pid, bt) {
+  const p = D.products[pid]; if (!p) return null;
+  const ts = (bt || buyTimes())[pid] || [], n = ts.length, last = n ? ts[n - 1] : null;
+  const gaps = []; for (let i = 1; i < n; i++) gaps.push((ts[i] - ts[i - 1]) / DAY);
+  let days = null, src = '';
+  if (p.cycleDays > 0) { days = Math.round(p.cycleDays); src = 'manual'; }
+  else if (gaps.length) {
+    const g = gaps.slice(-5).sort((a, b) => a - b), m = g.length;
+    days = Math.max(1, Math.round(m % 2 ? g[(m - 1) / 2] : (g[m / 2 - 1] + g[m / 2]) / 2)); src = 'auto';
+  }
+  const next = days && last ? last + days * DAY : null;
+  const left = next ? Math.round((dayStart(next) - dayStart(Date.now())) / DAY) : null;
+  const lead = !days ? 0 : days >= 14 ? 3 : days >= 7 ? 2 : 1;
+  return { days, src, n, last, next, left, lead, off: !!p.cycleOff, rough: src === 'auto' && gaps.length < 2 };
+}
+// 現在有沒有一張還沒買完的清單裡已經有這樣東西（有的話就不用提醒）
+function pendingPids() {
+  const s = new Set();
+  for (const k in D.items) { const it = D.items[k], l = D.lists[it.listId]; if (it.state !== 'bought' && l && listStatus(l) === 'active') s.add(it.productId); }
+  return s;
+}
+function dueRestock() {
+  const bt = buyTimes(), pend = pendingPids(), now = Date.now(), out = [];
+  for (const pid in D.products) {
+    const p = D.products[pid]; if (p.sample || pend.has(pid) || (p.cycleSnooze || 0) > now) continue;
+    const c = cycleOf(pid, bt);
+    if (!c || c.off || c.left == null || c.left > c.lead) continue;
+    out.push(Object.assign({ pid }, c));
+  }
+  return out.sort((a, b) => a.left - b.left);
+}
+function cycLine(c) { return (c.src === 'manual' ? '設定每 ' : c.rough ? '目前看來約每 ' : '約每 ') + c.days + ' 天買一次'; }
+function leftLine(c) {
+  if (c.left == null) return '';
+  if (c.left < 0) return '已經超過 ' + (-c.left) + ' 天';
+  if (c.left === 0) return '今天差不多該買了';
+  if (c.left === 1) return '明天差不多該買了';
+  return '大約 ' + c.left + ' 天後要買';
+}
+function restockCard() {
+  if (!ready() || MODE === 'login' || MODE === 'denied') return '';
+  const due = dueRestock(); if (!due.length) return '';
+  const show = due.slice(0, 6);
+  return '<div class="rs-card reveal"><div class="rs-head"><span class="dot"></span><div><strong>該補貨了</strong><small>照你們平常多久買一次推算的，家裡每個人都看得到</small></div>' +
+    (CAN_WRITE && due.length > 1 ? '<button class="btn btn-sm btn-secondary" data-act="rs-all">全部加到清單</button>' : '') + '</div>' +
+    show.map(c => { const p = D.products[c.pid];
+      return '<div class="rs-row" data-ctx="prod" data-ctx-id="' + esc(c.pid) + '"><span class="th">' + thumbInner(p) + '</span>' +
+        '<div class="rs-txt"><b>' + esc(p.name) + '</b><small' + (c.left < 0 ? ' class="late"' : '') + '>' + leftLine(c) + '・' + cycLine(c) + '</small></div>' +
+        '<div class="rs-acts">' + (CAN_WRITE ? '<button class="btn btn-sm btn-primary" data-act="rs-add" data-pid="' + esc(c.pid) + '">加到清單</button>' : '') +
+        '<button class="rs-more" data-act="rs-more" data-pid="' + esc(c.pid) + '" aria-label="更多">⋯</button></div></div>'; }).join('') +
+    (due.length > show.length ? '<div class="rs-foot"><button class="btn-link" data-go="products">還有 ' + (due.length - show.length) + ' 項，到常買看 ›</button></div>' : '') + '</div>';
+}
+function openRsMore(pid) {
+  const p = D.products[pid]; if (!p) return;
+  const c = cycleOf(pid) || {};
+  const opt = (attrs, title, sub) => '<button class="buy-row" ' + attrs + '><span><strong>' + title + '</strong>' + (sub ? '<small>' + sub + '</small>' : '') + '</span><span aria-hidden="true">›</span></button>';
+  openSheet({ title: p.name, html: '<div class="buy-pick"><p class="muted">' + (c.last ? '上次買是 ' + fmtDue(c.last) + '，' : '') + (c.days ? cycLine(c) : '') + '</p><div class="buy-rows" style="margin-top:12px">' +
+    (CAN_WRITE ? opt('data-act="rs-bought" data-pid="' + esc(pid) + '"', '已經買了', '不是用購清楚買的，從今天重新算') : '') +
+    (CAN_WRITE ? opt('data-act="rs-snooze" data-pid="' + esc(pid) + '"', '過兩天再提醒', '家裡還有，晚一點再說') : '') +
+    opt('data-act="product" data-pid="' + esc(pid) + '"', '改補貨週期', '自己設定幾天買一次，或關掉提醒') + '</div></div>' });
+}
+// 商品資料裡的「補貨週期」
+function cycleFact(pid) {
+  const p = D.products[pid]; if (!p || p.sample) return '';
+  const c = cycleOf(pid);
+  let now;
+  if (c.off) now = '<strong>不提醒</strong><small>' + (c.n ? '買過 ' + c.n + ' 次' : '還沒買過') + '</small>';
+  else if (c.days && c.next) now = '<strong>' + cycLine(c) + '</strong><small>' + (c.src === 'auto' ? '依 ' + c.n + ' 次購買紀錄算的・' : '') + '上次 ' + fmtDue(c.last) + '・下次大約 ' + fmtDue(c.next) + (c.left < 0 ? '（' + leftLine(c) + '）' : '') + '</small>';
+  else if (c.days) now = '<strong>' + cycLine(c) + '</strong><small>還沒買過，買到第一次後開始算</small>';
+  else if (c.n) now = '<strong>買過 1 次</strong><small>上次 ' + fmtDue(c.last) + '。再買一次就算得出多久買一次，也可以直接設定</small>';
+  else now = '<strong>還沒買過</strong><small>清單打勾買到後就會開始算，也可以直接設定</small>';
+  let h = '<div class="fact"><dt>補貨週期</dt><dd><div class="cyc-now">' + now + '</div>';
+  if (CAN_WRITE) {
+    const cur = c.off ? 'off' : p.cycleDays > 0 ? String(p.cycleDays) : 'auto';
+    const presetHit = CYC_PRESETS.some(x => String(x[0]) === cur);
+    h += '<div class="chips" role="group" aria-label="補貨週期">' +
+      '<button class="chip" data-act="cyc-set" data-pid="' + esc(pid) + '" data-v="auto" aria-pressed="' + (cur === 'auto') + '">自動</button>' +
+      CYC_PRESETS.map(x => '<button class="chip" data-act="cyc-set" data-pid="' + esc(pid) + '" data-v="' + x[0] + '" aria-pressed="' + (cur === String(x[0])) + '">' + x[1] + '</button>').join('') +
+      '<button class="chip" data-act="cyc-set" data-pid="' + esc(pid) + '" data-v="off" aria-pressed="' + (cur === 'off') + '">不提醒</button></div>' +
+      '<div class="cyc-custom"><span>或每</span><input type="number" id="cyc-in" inputmode="numeric" min="1" max="365" value="' + (p.cycleDays > 0 && !presetHit ? p.cycleDays : '') + '" aria-label="幾天買一次"><span>天</span><button class="btn btn-sm btn-secondary" data-act="cyc-custom" data-pid="' + esc(pid) + '">設定</button></div>' +
+      '<div class="cyc-links"><button class="btn-link" data-act="rs-bought" data-pid="' + esc(pid) + '">已經買了（不是用購清楚買的）</button>' +
+      (!c.off && c.next ? '<button class="btn-link" data-act="cyc-ics" data-pid="' + esc(pid) + '">下次補貨加到行事曆</button><a class="btn-link" href="' + cycGcalUrl(pid, c) + '" target="_blank" rel="noopener">Google 日曆</a>' : '') + '</div>';
+  }
+  return h + '</dd></div>';
+}
+function cycSet(pid, v) {
+  if (!guard() || !D.products[pid]) return;
+  if (v === 'off') patch('products', pid, { cycleOff: true, cycleSnooze: null });
+  else if (v === 'auto') patch('products', pid, { cycleOff: false, cycleDays: null });
+  else { const d = Math.round(+v); if (!(d >= 1 && d <= 365)) { toast('請填 1 到 365 天'); return; } patch('products', pid, { cycleOff: false, cycleDays: d }); }
+  const c = cycleOf(pid);
+  toast(c.off ? '「' + D.products[pid].name + '」不再提醒補貨' : c.days ? cycLine(c) + (c.next ? '，下次大約 ' + fmtDue(c.next) : '') : '改回自動，買過兩次就會算出來');
+}
+function rsBought(pid) {
+  const p = D.products[pid]; if (!p || !guard()) return;
+  patch('products', pid, { extraBuys: (p.extraBuys || []).concat(Date.now()).slice(-10), cycleSnooze: null });
+  toast('記下來了：今天買了「' + p.name + '」');
+}
+function cycDate(c) { const d = new Date(c.next); d.setHours(10, 0, 0, 0); return d.getTime(); }
+function cycIcs(pid) {
+  const p = D.products[pid], c = cycleOf(pid); if (!p || !c || !c.next) return;
+  const f = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''), t = cycDate(c);
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//restock//zh-TW', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', 'UID:cyc-' + pid + '-' + dayStart(c.next) + '@restock', 'DTSTAMP:' + f(new Date()),
+    'DTSTART:' + f(new Date(t)), 'DTEND:' + f(new Date(t + 1800000)), 'SUMMARY:' + icsEsc('補貨：' + p.name),
+    'DESCRIPTION:' + icsEsc(cycLine(c) + '。打開購清楚加到清單：' + location.origin + location.pathname),
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc('該補「' + p.name + '」了'), 'TRIGGER:-PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'];
+  const url = URL.createObjectURL(new Blob([L.join('\r\n')], { type: 'text/calendar;charset=utf-8' }));
+  const a = document.createElement('a'); a.href = url; a.download = '補貨-' + String(p.name).replace(/[\\/:*?"<>|]/g, '') + '.ics';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
+  toast('已下載行事曆檔，打開它就能加到行事曆');
+}
+function cycGcalUrl(pid, c) {
+  const p = D.products[pid], f = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''), t = cycDate(c);
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + enc('補貨：' + p.name) + '&dates=' + f(new Date(t)) + '/' + f(new Date(t + 1800000)) + '&details=' + enc(cycLine(c) + '。打開購清楚加到清單：' + location.origin + location.pathname);
 }
 function emptyLists() {
   return '<div class="empty reveal"><h3>還沒有要買的東西</h3><p class="muted">在上面打字就能加，例如「鮮奶 2」，或點一下常買的東西。會自動放進「' + QA_DEFAULT + '」。</p>' +
@@ -1799,14 +1970,15 @@ function qaMatches(q) {
   return prodList().filter(p => [p.name, p.brand, p.spec, p.barcode, catOf(p.cat).name].join(' ').toLowerCase().includes(k))
     .sort((a, b) => ((st[b._id] || {}).n || 0) - ((st[a._id] || {}).n || 0)).slice(0, 5);
 }
-function qaAddProduct(pid, qty) {
+function qaAddProduct(pid, qty, quiet) {
   if (!guard()) return;
   const lid = qaEnsureList(), p = D.products[pid]; if (!p) return;
   const store = (p.stores || [])[0] || 'other';
-  const ex = itemsOf(lid).find(i => i.productId === pid && itemStore(i) === store);
+  const ex = itemsOf(lid).find(i => i.productId === pid && itemStore(i) === store && i.state !== 'bought');
   if (ex) setQty(ex._id, ex.qty + (qty || 1));
   else put('items', uid(), { listId: lid, productId: pid, store, name: p.name || '', cat: p.cat || 'other', qty: qty || 1, state: 'todo', subbed: false, createdAt: Date.now(), sample: !!(D.lists[lid] || {}).sample });
-  toast('已加「' + p.name + '」' + (qty > 1 ? ' × ' + qty : '') + ' 到「' + ((D.lists[lid] || {}).title || QA_DEFAULT) + '」');
+  if (!quiet) toast('已加「' + p.name + '」' + (qty > 1 ? ' × ' + qty : '') + ' 到「' + ((D.lists[lid] || {}).title || QA_DEFAULT) + '」');
+  return lid;
 }
 function qaAddText(raw) {
   if (!guard()) return false;
@@ -2003,7 +2175,7 @@ function openWhy(id) {
 function markBought(id) {
   const it = D.items[id]; if (!it) return;
   const next = it.state === 'bought' ? 'todo' : 'bought';
-  patch('items', id, { state: next, subbed: false, why: null });
+  patch('items', id, { state: next, subbed: false, why: null, boughtAt: next === 'bought' ? Date.now() : null });
   if (next === 'bought') maybeAskCapture(it.productId); else if (CAP && CAP.pid === it.productId) CAP = null;
   if (next === 'bought') { const rest = itemsOf(it.listId).filter(i => i._id !== id && i.state === 'todo').length; if (!rest) toast('都處理完了，按下方「載具」或「完成」結帳'); }
 }
@@ -2139,7 +2311,7 @@ function viewProducts() {
   const counts = {}; for (const k in D.products) { const c = D.products[k].cat; counts[c] = (counts[c] || 0) + 1; }
   let h = '<section class="band hero sm"><div class="wrap">' +
     '<h1 class="hero-title' + R() + '">常買商品</h1>' +
-    '<p class="tagline' + R(1) + '">哪個牌子、什麼規格，拍張照存起來。</p>' +
+    '<p class="tagline' + R(1) + '">哪個牌子、什麼規格、多久買一次，都記在這裡。</p>' +
     '<p class="hero-status' + R(2) + '">' + (ready() ? total + ' 項商品，全家共用' : '讀取中…') + '</p>' +
     '<div class="cta-row' + R(2) + '"><button class="btn btn-primary" data-act="new-product">新增商品</button><button class="btn-link" data-go="history">購買紀錄 ›</button></div></div></section>';
   h += '<section class="band tight"><div class="wrap"><div class="filter-row">' +
@@ -2163,10 +2335,13 @@ function productResults() {
     else if (!total) h += '<div class="empty"><h3>商品庫是空的</h3><p class="muted">先從家裡最常補的東西開始，例如衛生紙、牛奶。</p><div class="cta-row"><button class="btn btn-primary" data-act="new-product">新增商品</button><button class="btn btn-secondary" data-act="tour">看使用教學</button></div></div>';
     else h += '<div class="empty"><h3>找不到符合的商品</h3><p class="muted">換個關鍵字，或切回「全部」看看。</p></div>';
   } else {
+    const bt = buyTimes();
+    const cyc = p => { const c = cycleOf(p._id, bt); if (!c || c.off || !c.days || p.sample) return '';
+      return '<span class="pc-cyc' + (c.left != null && c.left <= c.lead ? ' late' : '') + '">約每 ' + c.days + ' 天' + (c.next ? '・' + (c.left != null && c.left <= 0 ? '該補了' : '下次 ' + fmtDue(c.next)) : '') + '</span>'; };
     h += '<div class="prod-grid">' + list.map(p => '<button class="prod-card reveal" data-act="product" data-pid="' + esc(p._id) + '" data-ctx="prod" data-ctx-id="' + esc(p._id) + '">' +
       '<span class="ph">' + thumbInner(p) + '</span><span class="pc-body">' +
       (p.sample || (p.photo && !p.barcode) ? '<span class="pc-cat">' + (p.sample ? '<span class="pill">範例</span>' : '') + (p.photo && !p.barcode ? '<span class="pill accent">可補條碼</span>' : '') + '</span>' : '') +
-      '<span class="pc-name">' + esc(p.name) + '</span>' + (subLine(p) ? '<span class="pc-sub">' + subLine(p) + '</span>' : '') +
+      '<span class="pc-name">' + esc(p.name) + '</span>' + (subLine(p) ? '<span class="pc-sub">' + subLine(p) + '</span>' : '') + cyc(p) +
       '</span></button>').join('') + '</div>';
   }
   return h;
@@ -2416,7 +2591,7 @@ function openItemEdit(id) {
 function addItem(listId, pid, store) {
   const l = D.lists[listId], p = D.products[pid]; if (!l || !p) return;
   store = store || (p.stores || [])[0] || 'other';
-  const ex = itemsOf(listId).find(i => i.productId === pid && itemStore(i) === store);
+  const ex = itemsOf(listId).find(i => i.productId === pid && itemStore(i) === store && i.state !== 'bought');
   if (ex) { setQty(ex._id, ex.qty + 1); return; }
   put('items', uid(), { listId, productId: pid, store, name: p.name || '', cat: p.cat || 'other', qty: 1, state: 'todo', subbed: false, createdAt: Date.now(), sample: !!l.sample });
 }
@@ -2439,7 +2614,7 @@ function productHtml(pid) {
     (subLine(p) ? '<p class="pd-sub">' + subLine(p) + '</p>' : '') +
     '<div class="pd-acts"><button class="btn btn-primary" data-act="clerk-product" data-pid="' + esc(pid) + '">給店員看</button><button class="btn btn-secondary" data-act="edit-product" data-pid="' + esc(pid) + '">編輯</button>' + (cl && !inCur ? '<button class="btn-link" data-act="add-to-cur" data-pid="' + esc(pid) + '">加到這張清單 ›</button>' : '') + '</div>' +
     productTip(p, pid) +
-    '<dl class="facts"><div class="fact"><dt>在哪買</dt><dd>' + esc(stores) + '</dd></div>' +
+    '<dl class="facts">' + cycleFact(pid) + '<div class="fact"><dt>在哪買</dt><dd>' + esc(stores) + '</dd></div>' +
     (p.itemNo ? '<div class="fact"><dt>Item 編號</dt><dd class="mono-text">' + esc(p.itemNo) + '</dd></div>' : '') +
     (p.barcode ? '<div class="fact"><dt>條碼</dt><dd><div class="bc-box"><svg data-bc="' + esc(p.barcode) + '" data-h="64" data-w="1.8"></svg></div></dd></div>' : '') +
     '<div class="fact"><dt>缺貨時</dt><dd>' + (p.sub ? '可以買同品類其他牌子' : '不可替代，缺貨就先不買') + '</dd></div>' +
@@ -2834,6 +3009,19 @@ const ACT = {
   'qa-new': () => { if (qaAddText(QA.q)) qaClear(); },
   'qa-pick': a => { qaAddProduct(a.dataset.pid, +a.dataset.qty || 1); qaClear(); },
   'qa-freq': a => qaAddProduct(a.dataset.pid, 1),
+  'rs-add': a => qaAddProduct(a.dataset.pid, 1),
+  'rs-all': () => {
+    if (!guard()) return;
+    const due = dueRestock(); let lid = null;
+    due.forEach(c => { lid = qaAddProduct(c.pid, 1, true) || lid; });
+    if (due.length) toast('已加 ' + due.length + ' 項到「' + ((D.lists[lid] || {}).title || QA_DEFAULT) + '」');
+  },
+  'rs-more': a => openRsMore(a.dataset.pid),
+  'rs-bought': a => { closeSheet(true); rsBought(a.dataset.pid); },
+  'rs-snooze': a => { const pid = a.dataset.pid; closeSheet(true); if (!guard() || !D.products[pid]) return; patch('products', pid, { cycleSnooze: dayStart(Date.now()) + 2 * DAY }); toast('好，過兩天再提醒「' + D.products[pid].name + '」'); },
+  'cyc-set': a => cycSet(a.dataset.pid, a.dataset.v),
+  'cyc-custom': a => { const i = $('#cyc-in'); cycSet(a.dataset.pid, i ? i.value : ''); },
+  'cyc-ics': a => cycIcs(a.dataset.pid),
   'qa-starter': a => qaAddText(a.dataset.name),
   'share-list': () => {
     const l = D.lists[CUR_LIST]; if (!l) return;
@@ -2875,7 +3063,7 @@ const ACT = {
   'why': a => openWhy(itemIdOf(a)),
   'why-clerk': a => { const id = itemIdOf(a), it = D.items[id]; closeSheet(true); if (it) openClerk(it.listId, id); },
   'why-set': a => { const id = itemIdOf(a), it = D.items[id]; closeSheet(true); if (!it) return; patch('items', id, { state: 'out', why: a.dataset.why, subbed: false }); toast('「' + prodOf(it).name + '」沒買到：' + WHY[a.dataset.why]); },
-  'why-sub': a => { const id = itemIdOf(a); closeSheet(true); if (D.items[id]) patch('items', id, { state: 'bought', subbed: true, why: null }); },
+  'why-sub': a => { const id = itemIdOf(a); closeSheet(true); if (D.items[id]) patch('items', id, { state: 'bought', subbed: true, why: null, boughtAt: Date.now() }); },
   'why-reset': a => { const id = itemIdOf(a); closeSheet(true); if (D.items[id]) patch('items', id, { state: 'todo', subbed: false, why: null }); },
   'inc': a => { const id = itemIdOf(a); const it = D.items[id]; if (it) setQty(id, it.qty + 1); },
   'dec': a => { const id = itemIdOf(a); const it = D.items[id]; if (it) { if (it.qty <= 1) toast('最少 1 個；不要了請按「移除」'); else setQty(id, it.qty - 1); } },
@@ -3110,6 +3298,7 @@ function ctxItems(kind, id) {
     const p = D.products[id]; if (!p) return null;
     add('查看', 'eye', () => openProduct(id));
     if (CAN_WRITE) add('加到清單', 'add', () => qaAddProduct(id, 1));
+    if (CAN_WRITE) add('已經買了', 'check', () => rsBought(id));
     if (CAN_WRITE) add('編輯', 'edit', () => openEditor(id, {}));
     if (CAN_WRITE) add('刪除商品', 'trash', () => {
       if (MODE === 'cloud' && p.owner && String(p.owner).toLowerCase() !== ME) { toast('只有建立這個商品的人可以刪除'); return; }
