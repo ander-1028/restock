@@ -796,6 +796,8 @@ main.has-cobar ~ .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
 .cyc-custom{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
 .cyc-custom input{width:86px;min-height:36px}
 .cyc-links{display:flex;gap:8px 14px;flex-wrap:wrap;margin-top:10px}
+/* 商品資料底部「加入購買清單」：貼齊面板最底下、左右整寬，下面的內容不會從按鈕底下露出來 */
+.sheet .pd-buy{z-index:3;bottom:calc(-28px - env(safe-area-inset-bottom,0px));margin:24px calc(-1 * max(20px,env(safe-area-inset-right,0px))) calc(-28px - env(safe-area-inset-bottom,0px)) calc(-1 * max(20px,env(safe-area-inset-left,0px)));padding:18px max(20px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));background:linear-gradient(to top,var(--bg) calc(100% - 18px),transparent)}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -817,7 +819,7 @@ main.has-cobar ~ .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
   </div>
 </header>
 <main id="app"></main>
-<footer class="foot"><div class="wrap"><p>購清楚・版本 2.6（補貨週期提醒）</p><p id="foot-mode">正在連線…</p></div></footer>
+<footer class="foot"><div class="wrap"><p>購清楚・版本 2.7（修好商品資料底部按鈕蓋住內容）</p><p id="foot-mode">正在連線…</p></div></footer>
 <div class="cobar" id="cobar" hidden></div>
 <div id="sheet-root"></div>
 <div id="overlay-root"></div>
