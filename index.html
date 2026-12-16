@@ -798,6 +798,12 @@ main.has-cobar ~ .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
 .cyc-links{display:flex;gap:8px 14px;flex-wrap:wrap;margin-top:10px}
 /* 商品資料底部「加入購買清單」：貼齊面板最底下、左右整寬，下面的內容不會從按鈕底下露出來 */
 .sheet .pd-buy{z-index:3;bottom:calc(-28px - env(safe-area-inset-bottom,0px));margin:24px calc(-1 * max(20px,env(safe-area-inset-right,0px))) calc(-28px - env(safe-area-inset-bottom,0px)) calc(-1 * max(20px,env(safe-area-inset-left,0px)));padding:18px max(20px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));background:linear-gradient(to top,var(--bg) calc(100% - 18px),transparent)}
+/* 3.1：清單頁的「⋯」選單 */
+a.buy-row{text-decoration:none;color:inherit}
+.shop-top .tr{display:flex;gap:8px;align-items:center}
+.btn.more-btn{min-width:44px;padding-left:12px;padding-right:12px;font-size:20px;line-height:1;letter-spacing:1px}
+.cobar .btns .btn.more-btn{flex:0 0 auto;max-width:64px}
+.pd .more{margin-top:8px}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -819,7 +825,7 @@ main.has-cobar ~ .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
   </div>
 </header>
 <main id="app"></main>
-<footer class="foot"><div class="wrap"><p>購清楚・版本 3.0（兩個網址合併成同一份程式）</p><p id="foot-mode">正在連線…</p></div></footer>
+<footer class="foot"><div class="wrap"><p>購清楚・版本 3.1（新建清單只要填名稱、出口收進「⋯」、商品少用的資料收進「更多資料」）</p><p id="foot-mode">正在連線…</p></div></footer>
 <div class="cobar" id="cobar" hidden></div>
 <div id="sheet-root"></div>
 <div id="overlay-root"></div>
@@ -843,6 +849,16 @@ var EN = {
   '同步狀態': 'Sync status', '連線中': 'Connecting', '正在連線…': 'Connecting…', '已同步': 'Synced', '僅本機': 'This device only', '未登入': 'Signed out',
   '家庭補貨清單': 'Family Restock List', '獨立版': 'standalone', '中英文切換': 'English option', '品類圖示': 'category icons', '清單項目可編輯': 'editable items', '帳號資料隔離': 'account privacy', '使用教學': 'tutorial', '邀請自動填信箱': 'invite email prefill', '新名字、新選單、問題回報': 'new name, new menu, feedback', '圖示選單、耳機回報': 'icon menu, headset feedback', '採買模式、左右滑': 'shopping mode, swipe',
   'Google 登入版': 'Google sign-in edition',
+  '更多：傳給對方、Email、行事曆、載具': 'More: send, email, calendar, carrier', '更多': 'More', '出示載具並結帳': 'Show carrier and check out',
+  '手機條碼載具給店員掃，結帳後通知家人': 'Let the cashier scan your carrier; family is notified after checkout', '傳給對方': 'Send to someone',
+  '用 LINE、訊息或其他 App 傳整張清單': 'Send the whole list via LINE, Messages or another app', '用手機的郵件 App 開一封寫好的信': 'Opens a ready-made email in your mail app',
+  '用 Gmail 寄': 'Send with Gmail', '加到 Apple／手機行事曆': 'Add to Apple / phone calendar', '時間到會跳通知；沒買完過幾小時再提醒一次': 'Notifies you on time and again a few hours later if not done',
+  '加到 Google 日曆': 'Add to Google Calendar', '先在「編輯」設定期限或提醒時間': 'Set a due date or reminder in “Edit” first', '複製清單文字': 'Copy list text',
+  '期限、提醒、一起編輯': 'Due date, reminder, editors', '打開編輯畫面': 'Open edit view', '期限與提醒': 'Due date & reminder',
+  '傳給對方、Email、行事曆、複製文字都在右上角的「⋯」。': 'Send, email, calendar and copy are in the “⋯” menu at the top right.',
+  '更多資料': 'More details', '更多資料：條碼、Item 編號、價籤照片': 'More: barcode, item number, price tag photo', '名稱': 'Name', '什麼時候要買好': 'When it’s needed by', '要不要提醒': 'Reminder', '邀請一起編輯': 'Invite editors',
+  '期限、提醒、邀請（選填，之後也能在清單裡改）': 'Due date, reminder, invites (optional, can change later)',
+  '要分開買的時候用，例如聚會；平常直接在首頁打字就好': 'For separate trips like a party; normally just type on the home page',
   '只改這張清單裡的這一項。品牌、規格、照片要改的話：': 'Only changes this item in this list. To change brand, size or photo:',
   '編輯商品資料 ›': 'Edit product details ›', '這一項改到': 'Store changed to',
   '清單和商品存在 Supabase 雲端，家庭成員即時同步。': 'Lists and products are stored in the Supabase cloud and sync live with your family.',
@@ -2105,7 +2121,7 @@ function viewList() {
   if (!LIST_EDIT) return viewShop(l, st, its, locked, todo, out, bought, pct);
   const creator = nameOf(l.createdBy);
   let h = '<section class="band hero"><div class="wrap">' +
-    '<div class="shop-top"><button class="btn-link back" data-go="lists">‹ 回首頁</button><button class="btn btn-sm btn-primary" data-act="list-edit-done">完成編輯</button></div>' +
+    '<div class="shop-top"><button class="btn-link back" data-go="lists">‹ 回首頁</button><span class="tr"><button class="btn btn-sm btn-primary" data-act="list-edit-done">完成編輯</button><button class="btn btn-sm btn-secondary more-btn" data-act="list-more" aria-label="更多：傳給對方、Email、行事曆、載具">⋯</button></span></div>' +
     '<p class="eyebrow' + R() + '">' + esc(storesLabel(l)) + (l.sample ? '・範例' : '') + '</p>' +
     '<h1 class="list-title' + R(1) + '">' + esc(l.title) + '</h1>' +
     '<p class="hero-status' + R(2) + '">' + (creator ? esc(whoSp(creator)) + '建立・' : '') + fmtTime(l.createdAt) + (l.dueAt ? '・期限 ' + fmtDue(l.dueAt) : '') + (l.remindAt ? '・提醒 ' + fmtRemind(l.remindAt) : '') + '</p>' +
@@ -2133,12 +2149,11 @@ function viewList() {
 }
 function viewShop(l, st, its, locked, todo, out, bought, pct) {
   let h = '<section class="band hero sm"><div class="wrap">' +
-    '<div class="shop-top"><button class="btn-link back" data-go="lists">‹ 回首頁</button>' + (locked ? '' : '<button class="btn btn-sm btn-secondary" data-act="list-edit">編輯</button>') + '</div>' +
+    '<div class="shop-top"><button class="btn-link back" data-go="lists">‹ 回首頁</button><span class="tr">' + (locked ? '' : '<button class="btn btn-sm btn-secondary" data-act="list-edit">編輯</button>') + '<button class="btn btn-sm btn-secondary more-btn" data-act="list-more" aria-label="更多：傳給對方、Email、行事曆、載具">⋯</button></span></div>' +
     '<h1 class="list-title' + R(1) + '">' + esc(l.title) + '</h1>' +
     '<p class="hero-status' + R(2) + '">' + (l.dueAt ? fmtDue(l.dueAt) + ' 前買好・' : '') + '已買 ' + bought.length + ' / ' + its.length + (out.length ? '・沒買到 ' + out.length : '') + '</p>' +
     '<div class="progress shop-prog" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' +
     (locked ? '' : qaBox()) +
-    (its.length ? '<div class="shop-share"><button class="btn btn-sm btn-secondary" data-act="share-list">告訴對方要買什麼</button></div>' : '') +
     '</div></section><section class="band alt"><div class="wrap">' + listBanner(l, st, its) + (locked ? '' : capHtml());
   if (!its.length) return h + '<div class="items-empty">還沒有東西，在上面打字或點常買的就能加。</div></div></section>';
   if (!locked && todo.length) h += '<p class="swipe-hint">往右滑＝買到了・往左滑＝沒買到・點一下看照片和條碼</p>';
@@ -2285,18 +2300,34 @@ function gcalUrl(l) {
   else dates = ymd(l.dueAt) + '/' + ymd(l.dueAt + 36 * 3600000);
   return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + enc('買東西：' + l.title) + '&dates=' + dates + '&details=' + enc(listText(l));
 }
+// 3.1：清單頁的出口（載具、傳給對方、Email、行事曆、複製文字）都收進右上角的「⋯」，主畫面只留打勾
+function openListMore() {
+  const l0 = D.lists[CUR_LIST]; if (!l0) return;
+  const l = Object.assign({}, l0, { _id: CUR_LIST });
+  const st = listStatus(l), its = itemsOf(l._id), text = listText(l), cal = !!(l.remindAt || l.dueAt);
+  const row = (attrs, title, sub, tag) => { tag = tag || 'button'; return '<' + tag + ' class="buy-row" ' + attrs + '><span><strong>' + title + '</strong>' + (sub ? '<small>' + sub + '</small>' : '') + '</span><span aria-hidden="true">›</span></' + tag + '>'; };
+  let h = '<div class="create-pick">';
+  if (st === 'active' && its.length) h += row('data-act="more-carrier"', '出示載具並結帳', '手機條碼載具給店員掃，結帳後通知家人');
+  h += row('data-act="share-list"', '傳給對方', '用 LINE、訊息或其他 App 傳整張清單');
+  h += row('href="' + mailtoUrl(l, text) + '"', '寄 Email', '用手機的郵件 App 開一封寫好的信', 'a');
+  h += row('href="' + mailUrl(l, text) + '" target="_blank" rel="noopener"', '用 Gmail 寄', '', 'a');
+  if (cal) {
+    h += row('data-act="ics"', '加到 Apple／手機行事曆', '時間到會跳通知；沒買完過幾小時再提醒一次');
+    h += row('href="' + gcalUrl(l) + '" target="_blank" rel="noopener"', '加到 Google 日曆', '', 'a');
+  } else if (st === 'active') h += row('data-act="more-edit"', '加到行事曆', '先在「編輯」設定期限或提醒時間');
+  h += row('data-act="copy-text"', '複製清單文字', '');
+  if (st === 'active' && !LIST_EDIT) h += row('data-act="more-edit"', '期限、提醒、一起編輯', '打開編輯畫面');
+  openSheet({ title: '更多', html: h + '</div>' });
+}
 function notifyBand(l) {
-  const text = listText(l), has = !!l.remindAt, cal = !!(l.remindAt || l.dueAt);
+  const has = !!l.remindAt;
   return '<section class="band"><div class="wrap">' +
-    '<h2 class="section-title reveal">期限與通知</h2><div class="tiles">' +
+    '<h2 class="section-title reveal">期限與提醒</h2><div class="tiles">' +
     '<div class="tile reveal"><h3>什麼時候要買好</h3><p>' + (l.dueAt ? fmtDue(l.dueAt) + ' 前。過了還沒買完，首頁會提醒。' : '還沒設定期限。') + '</p><input type="date" id="list-due" value="' + (l.dueAt ? toDateInput(l.dueAt) : '') + '" aria-label="期限"></div>' +
     '<div class="tile reveal"><h3>提醒時間</h3><p>' + (has ? fmtRemind(l.remindAt) + '。時間到還沒買完，首頁會一直顯示提醒。' : '設定後可以加到日曆；過了時間還沒買完，首頁會提醒。') + '</p>' +
     '<input type="datetime-local" id="list-remind" value="' + (has ? toLocalInput(l.remindAt) : '') + '" aria-label="提醒時間">' +
     '<div class="chips">' + presets().map(p => '<button class="chip" data-act="remind-preset" data-ts="' + p[1] + '">' + p[0] + '</button>').join('') + (has ? '<button class="chip quiet" data-act="remind-clear">清除</button>' : '') + '</div></div>' +
-    '<div class="tile reveal"><h3>Email</h3><p>用手機的郵件 App 或 Gmail 開一封寫好的信，填對方信箱就能寄。</p><div class="chips" style="margin-top:auto"><a class="btn btn-secondary" href="' + mailtoUrl(l, text) + '">郵件 App</a><a class="btn btn-secondary" href="' + mailUrl(l, text) + '" target="_blank" rel="noopener">Gmail</a></div></div>' +
-    '<div class="tile reveal"><h3>行事曆</h3><p>' + (cal ? '加到手機行事曆，時間到會跳通知；沒買完過幾小時會再提醒一次。' : '先設定期限或提醒時間，才能加到行事曆。') + '</p>' + (cal ? '<div class="chips" style="margin-top:auto"><button class="btn btn-secondary" data-act="ics">Apple／手機行事曆</button><a class="btn btn-secondary" href="' + gcalUrl(l) + '" target="_blank" rel="noopener">Google 日曆</a></div>' : '<button class="btn btn-secondary" disabled>加到行事曆</button>') + '</div>' +
-    '</div><div class="text-preview reveal"><div class="sec-head"><h3>清單文字</h3><button class="btn btn-sm btn-secondary" data-act="copy-text">複製</button></div>' +
-    '<textarea id="share-text" readonly rows="8" aria-label="清單文字">' + esc(text) + '</textarea></div></div></section>';
+    '</div><p class="help reveal" style="margin-top:14px">傳給對方、Email、行事曆、複製文字都在右上角的「⋯」。</p></div></section>';
 }
 
 /* ── 商品 ── */
@@ -2472,7 +2503,7 @@ function renderCobar() {
   const b = its.filter(i => i.state === 'bought').length;
   cobar.hidden = false;
   cobar.innerHTML = '<div class="wrap"><p><strong>已買 ' + b + ' / ' + its.length + '</strong>・沒買到的也會一起通知' + (l.createdBy && l.createdBy !== ME && nameOf(l.createdBy) ? ' ' + esc(nameOf(l.createdBy)) : '') + '</p>' +
-    '<div class="btns"><button class="btn btn-primary" data-act="co-carrier">載具</button><button class="btn btn-secondary" data-act="co-done">完成</button></div></div>';
+    '<div class="btns"><button class="btn btn-secondary more-btn" data-act="list-more" aria-label="更多：傳給對方、Email、行事曆、載具">⋯</button><button class="btn btn-primary" data-act="co-done">完成</button></div></div>';
 }
 
 /* ───────── 面板（sheet） ───────── */
@@ -2500,12 +2531,14 @@ function openNewList(pid) {
     title: '新建清單',
     focusFirst: true,
     html: '<form id="nl-form" class="form" novalidate>' +
-      '<label class="field"><span>1　名稱</span><input id="nl-title" placeholder="不填就叫「' + QA_DEFAULT + '」" maxlength="30" autocomplete="off"></label>' +
-      '<label class="field"><span>2　什麼時候要買好（選填）</span><input type="date" id="nl-due" aria-label="期限"></label>' +
-      '<div class="field"><span>3　要不要提醒</span><div class="seg" role="group"><button type="button" data-act="nl-remind" data-v="0" aria-pressed="true">不用提醒</button><button type="button" data-act="nl-remind" data-v="1" aria-pressed="false">要提醒</button></div>' +
+      '<label class="field"><span>名稱</span><input id="nl-title" placeholder="不填就叫「' + QA_DEFAULT + '」" maxlength="30" autocomplete="off"></label>' +
+      '<p class="help">平常想到什麼直接打在首頁就好，會自動放進「' + QA_DEFAULT + '」，不用另開清單。要分開買（例如聚會）才需要這裡。</p>' +
+      '<details class="more"><summary>期限、提醒、邀請（選填，之後也能在清單裡改）</summary><div class="form" style="margin-top:14px">' +
+      '<label class="field"><span>什麼時候要買好</span><input type="date" id="nl-due" aria-label="期限"></label>' +
+      '<div class="field"><span>要不要提醒</span><div class="seg" role="group"><button type="button" data-act="nl-remind" data-v="0" aria-pressed="true">不用提醒</button><button type="button" data-act="nl-remind" data-v="1" aria-pressed="false">要提醒</button></div>' +
       '<div id="nl-remind-wrap" hidden style="margin-top:10px"><input type="datetime-local" id="nl-remind" aria-label="提醒時間"><div class="chips" style="margin-top:8px">' + presets().map(p => '<button type="button" class="chip" data-act="nl-preset" data-ts="' + p[1] + '">' + p[0] + '</button>').join('') + '</div></div></div>' +
-      (MODE === 'cloud' ? '<div class="field"><span>4　邀請一起編輯（選填）</span><div class="field-row"><input id="nl-inv-email" type="email" placeholder="對方的 Email" autocomplete="off"><input id="nl-inv-name" placeholder="名字，例如：老婆" maxlength="20" autocomplete="off"></div><button type="button" class="btn btn-secondary btn-sm" data-act="nl-inv-add" style="justify-self:start;margin-top:8px">＋ 加入</button><div class="chips" id="nl-invs" style="margin-top:8px"></div><p class="help">之後也可以在清單最下面再邀請別人。</p></div>' : '') +
-      '<p class="help">建好之後再挑商品，每樣東西可以各自選要去好事多、全聯還是超商買。</p>' +
+      (MODE === 'cloud' ? '<div class="field"><span>邀請一起編輯</span><div class="field-row"><input id="nl-inv-email" type="email" placeholder="對方的 Email" autocomplete="off"><input id="nl-inv-name" placeholder="名字，例如：老婆" maxlength="20" autocomplete="off"></div><button type="button" class="btn btn-secondary btn-sm" data-act="nl-inv-add" style="justify-self:start;margin-top:8px">＋ 加入</button><div class="chips" id="nl-invs" style="margin-top:8px"></div></div>' : '') +
+      '</div></details>' +
       '<div class="form-actions"><button type="submit" class="btn btn-primary btn-wide">建立，開始挑商品</button></div></form>'
   });
 }
@@ -2617,14 +2650,18 @@ function productHtml(pid) {
     '<div class="pd-acts"><button class="btn btn-primary" data-act="clerk-product" data-pid="' + esc(pid) + '">給店員看</button><button class="btn btn-secondary" data-act="edit-product" data-pid="' + esc(pid) + '">編輯</button>' + (cl && !inCur ? '<button class="btn-link" data-act="add-to-cur" data-pid="' + esc(pid) + '">加到這張清單 ›</button>' : '') + '</div>' +
     productTip(p, pid) +
     '<dl class="facts">' + cycleFact(pid) + '<div class="fact"><dt>在哪買</dt><dd>' + esc(stores) + '</dd></div>' +
-    (p.itemNo ? '<div class="fact"><dt>Item 編號</dt><dd class="mono-text">' + esc(p.itemNo) + '</dd></div>' : '') +
     (p.barcode ? '<div class="fact"><dt>條碼</dt><dd><div class="bc-box"><svg data-bc="' + esc(p.barcode) + '" data-h="64" data-w="1.8"></svg></div></dd></div>' : '') +
     '<div class="fact"><dt>缺貨時</dt><dd>' + (p.sub ? '可以買同品類其他牌子' : '不可替代，缺貨就先不買') + '</dd></div>' +
     (p.note ? '<div class="fact"><dt>備註</dt><dd>' + esc(p.note) + '</dd></div>' : '') +
-    (p.tagPhoto && SAFE_IMG.test(p.tagPhoto) ? '<div class="fact"><dt>價籤照片</dt><dd><img class="tag-img" src="' + p.tagPhoto + '" alt="價籤照片"></dd></div>' : '') +
-    (byText(p) ? '<div class="fact"><dt>最後修改</dt><dd class="muted">' + byText(p) + '</dd></div>' : '') +
-    '</dl>' +
+    '</dl>' + pdMore(p) +
     '<div class="pd-buy"><button class="btn btn-primary btn-wide" data-act="buy-product" data-pid="' + esc(pid) + '">加入購買清單</button></div></div>';
+}
+// 3.1：比較少用的資料收進「更多資料」
+function pdMore(p) {
+  const rows = (p.itemNo ? '<div class="fact"><dt>Item 編號</dt><dd class="mono-text">' + esc(p.itemNo) + '</dd></div>' : '') +
+    (p.tagPhoto && SAFE_IMG.test(p.tagPhoto) ? '<div class="fact"><dt>價籤照片</dt><dd><img class="tag-img" src="' + p.tagPhoto + '" alt="價籤照片"></dd></div>' : '') +
+    (byText(p) ? '<div class="fact"><dt>最後修改</dt><dd class="muted">' + byText(p) + '</dd></div>' : '');
+  return rows ? '<details class="more"><summary>更多資料</summary><dl class="facts">' + rows + '</dl></details>' : '';
 }
 function openBuyChooser(pid) {
   if (!guard()) return;
@@ -2681,7 +2718,7 @@ function openEditor(pid, opts) {
       '<fieldset class="field"><legend>在哪裡買（可複選，之後再補也行）</legend><div class="chips">' + STORES.map(s => '<button type="button" class="chip" data-act="ed-store" data-store="' + s.id + '" aria-pressed="' + d.stores.includes(s.id) + '">' + s.name + '</button>').join('') + '</div></fieldset>' +
       '<div class="field"><span>缺貨時可以買別的牌子嗎？</span><div class="seg" role="group"><button type="button" data-act="ed-sub" data-v="1" aria-pressed="' + !!d.sub + '">可以替代</button><button type="button" data-act="ed-sub" data-v="0" aria-pressed="' + !d.sub + '">不可替代</button></div></div>' +
       '<label class="field"><span>備註</span><textarea id="ed-note" rows="2" maxlength="120" placeholder="例：要綠色包裝那款，不是藍色">' + esc(d.note) + '</textarea></label>' +
-      '<details class="more" id="ed-more"' + (d.barcode || d.backPhoto || d.itemNo || d.tagPhoto ? ' open' : '') + '><summary>更多資料：條碼、Item 編號</summary><div class="form" style="margin-top:14px">' +
+      '<details class="more" id="ed-more"><summary>更多資料：條碼、Item 編號、價籤照片</summary><div class="form" style="margin-top:14px">' +
         '<div class="field"><span>商品背面（有條碼的那面）</span><div class="photo-frame tag" id="ed-back">' + edPhoto(d.backPhoto, null, '背面照') + '</div><div class="photo-acts"><button type="button" class="btn btn-secondary btn-sm" data-act="ed-back">拍條碼那面</button><button type="button" class="btn-link" data-act="ed-back-clear" id="ed-back-clear"' + (d.backPhoto ? '' : ' hidden') + '>移除</button></div></div>' +
         '<div class="field"><span>條碼數字（拍照會自動帶入）</span><div class="input-row"><input id="ed-barcode" value="' + esc(d.barcode) + '" inputmode="numeric" placeholder="通常不用自己打" maxlength="32" autocomplete="off"><button type="button" class="btn btn-secondary" data-act="ed-scan">相機掃描</button></div><p class="help" id="ed-bc-help"></p></div>' +
         '<label class="field" id="ed-itemno-wrap"' + (costco ? '' : ' hidden') + '><span>好事多 Item 編號（標籤上的「品號」）</span><input id="ed-itemno" value="' + esc(d.itemNo) + '" inputmode="numeric" placeholder="店員最常用這個查" maxlength="10" autocomplete="off"></label>' +
@@ -3002,7 +3039,7 @@ const ACT = {
   'new-list': () => openNewList(),
   // 底部中間的「新增」：選要開新清單還是加新商品
   'create': () => openSheet({ title: '新增', html: '<div class="create-pick">' +
-    '<button class="buy-row" data-act="new-list"><span><strong>購物清單</strong><small>這次要買什麼、什麼時候買好、找誰一起買</small></span><span aria-hidden="true">›</span></button>' +
+    '<button class="buy-row" data-act="new-list"><span><strong>購物清單</strong><small>要分開買的時候用，例如聚會；平常直接在首頁打字就好</small></span><span aria-hidden="true">›</span></button>' +
     '<button class="buy-row" data-act="new-product"><span><strong>商品</strong><small>拍照、條碼、品牌和規格，存起來下次直接挑</small></span><span aria-hidden="true">›</span></button></div>' }),
   'tour': () => openTour(),
   'qa-focus': () => qaFocus(),
@@ -3107,7 +3144,10 @@ const ACT = {
   'co-show': a => openCheckout(a.dataset.list),
   'remind-preset': a => patch('lists', CUR_LIST, { remindAt: +a.dataset.ts }).then(() => toast('提醒時間：' + fmtRemind(+a.dataset.ts))),
   'remind-clear': () => patch('lists', CUR_LIST, { remindAt: null }),
-  'copy-text': () => { const ta = $('#share-text'); if (ta) copyText(ta.value, ta); },
+  'copy-text': () => { const l = D.lists[CUR_LIST]; if (l) copyText(listText(Object.assign({}, l, { _id: CUR_LIST }))); },
+  'list-more': () => openListMore(),
+  'more-carrier': () => { closeSheet(true); ACT['co-carrier'](); },
+  'more-edit': () => { closeSheet(true); ACT['list-edit'](); },
   'list-leave': () => {
     const id = CUR_LIST; if (!id) return;
     if (!arm('list:' + id)) { scheduleRender(); return; }
