@@ -798,6 +798,14 @@ main.has-cobar ~ .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
 .cyc-links{display:flex;gap:8px 14px;flex-wrap:wrap;margin-top:10px}
 /* 商品資料底部「加入購買清單」：貼齊面板最底下、左右整寬，下面的內容不會從按鈕底下露出來 */
 .sheet .pd-buy{z-index:3;bottom:calc(-28px - env(safe-area-inset-bottom,0px));margin:24px calc(-1 * max(20px,env(safe-area-inset-right,0px))) calc(-28px - env(safe-area-inset-bottom,0px)) calc(-1 * max(20px,env(safe-area-inset-left,0px)));padding:18px max(20px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));background:linear-gradient(to top,var(--bg) calc(100% - 18px),transparent)}
+/* 3.3：購物模式依店內區域排序 */
+.area-sub{margin:14px 4px 6px;font-size:13px;font-weight:600;color:var(--fg-3);letter-spacing:.04em}
+.srows+.area-sub{margin-top:16px}
+.route-row{display:flex;align-items:center;gap:8px;padding:8px 4px;border-bottom:1px solid var(--line-soft)}
+.route-row b{flex:1;font-weight:600}
+.route-row small{color:var(--fg-3);font-weight:400;margin-left:6px}
+.route-row button{width:40px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.route-row button:disabled{opacity:.3}
 /* 3.2：價格紀錄 */
 .srow-price{flex:none;border-radius:999px;padding:6px 10px;font-size:13px;font-weight:600;color:var(--fg-2);border:1px dashed var(--line)}
 .srow-price.has{border-style:solid;color:var(--fg);background:var(--tile)}
@@ -841,7 +849,7 @@ a.buy-row{text-decoration:none;color:inherit}
   </div>
 </header>
 <main id="app"></main>
-<footer class="foot"><div class="wrap"><p>購清楚・版本 3.2（價格紀錄：記單價、比各店價格、每月花多少）</p><p id="foot-mode">正在連線…</p></div></footer>
+<footer class="foot"><div class="wrap"><p>購清楚・版本 3.3（購物模式照店內區域排序，可自己調走道順序）</p><p id="foot-mode">正在連線…</p></div></footer>
 <div class="cobar" id="cobar" hidden></div>
 <div id="sheet-root"></div>
 <div id="overlay-root"></div>
@@ -872,7 +880,11 @@ var EN = {
   '加到 Google 日曆': 'Add to Google Calendar', '先在「編輯」設定期限或提醒時間': 'Set a due date or reminder in “Edit” first', '複製清單文字': 'Copy list text',
   '期限、提醒、一起編輯': 'Due date, reminder, editors', '打開編輯畫面': 'Open edit view', '期限與提醒': 'Due date & reminder',
   '傳給對方、Email、行事曆、複製文字都在右上角的「⋯」。': 'Send, email, calendar and copy are in the “⋯” menu at the top right.',
-  '更多資料': 'More details', '＄記價': '$ Price', '多少錢？': 'how much?', '單價（一個多少錢）': 'Unit price (each)', '在哪裡買的': 'Where you bought it',
+  '更多資料': 'More details', '蔬果': 'Produce', '冷藏・乳品・蛋': 'Chilled · dairy · eggs', '冷凍': 'Frozen', '麵包': 'Bakery', '米・麵・穀片': 'Rice · noodles · cereal',
+  '油・調味': 'Oil · seasoning', '飲料・咖啡・茶': 'Drinks · coffee · tea', '清潔用品': 'Cleaning', '紙類': 'Paper', '個人清潔': 'Personal care',
+  '走道順序': 'aisle order', '照店裡區域排好了・調整走道順序 ›': 'Sorted by store area · adjust aisle order ›', '恢復預設順序': 'Reset to default',
+  '照你在店裡走的順序排，購物模式就會照這個順序列出要買的東西。只存在這台裝置。': 'Arrange areas in the order you walk the store. Shopping mode lists items in this order. Saved on this device.',
+  '往前：': 'Move up: ', '往後：': 'Move down: ', '＄記價': '$ Price', '多少錢？': 'how much?', '單價（一個多少錢）': 'Unit price (each)', '在哪裡買的': 'Where you bought it',
   '清除這筆價格': 'Clear this price', '價格': 'Price', '・最便宜': ' · cheapest', '最近': 'Latest', '最低': 'Lowest', '每月花費': 'Monthly spending',
   '本月花費（有記價格的）': 'This month (items with prices)', '上個月': 'Last month', '買過的清單、每月花多少，一鍵再買一次。': 'Past lists and monthly spending. Buy again in one tap.',
   '買到東西後，在清單「已買」那一列按「＄記價」記下單價，這裡就會算出每月花多少、哪家比較便宜。': 'After buying, tap “$ Price” on a bought item to record its unit price. This shows monthly spending and which store is cheaper.',
@@ -2178,11 +2190,65 @@ function viewShop(l, st, its, locked, todo, out, bought, pct) {
   if (!its.length) return h + '<div class="items-empty">還沒有東西，在上面打字或點常買的就能加。</div></div></section>';
   if (!locked && todo.length) h += '<p class="swipe-hint">往右滑＝買到了・往左滑＝沒買到・點一下看照片和條碼</p>';
   const sts = []; todo.forEach(i => { const x = itemStore(i); if (!sts.includes(x)) sts.push(x); });
-  h += sts.map(x => { const g = todo.filter(i => itemStore(i) === x); return '<h3 class="store-sub">' + esc(sts.length === 1 && x === 'other' ? '要買' : storeOf(x).name) + '<span class="count">' + g.length + '</span></h3><div class="srows">' + g.map(it => shopRow(it, locked)).join('') + '</div>'; }).join('');
+  h += sts.map(x => { const g = todo.filter(i => itemStore(i) === x); return '<h3 class="store-sub">' + esc(sts.length === 1 && x === 'other' ? '要買' : storeOf(x).name) + '<span class="count">' + g.length + '</span></h3>' + areaRows(g, x, locked); }).join('');
+  if (!locked && todo.length > 1) h += '<p class="swipe-hint"><button class="btn-link" data-act="route" data-store="' + esc(sts[0]) + '">照店裡區域排好了・調整走道順序 ›</button></p>';
   if (!todo.length && !locked) h += '<div class="items-empty">全部處理完了。按下方「載具」或「完成」結帳。</div>';
   if (out.length) h += '<h3 class="store-sub">沒買到<span class="count">' + out.length + '</span></h3><div class="srows">' + out.map(it => shopRow(it, locked)).join('') + '</div>';
   if (bought.length) h += '<h3 class="store-sub">已買<span class="count">' + bought.length + '</span></h3><div class="srows">' + bought.map(it => shopRow(it, locked)).join('') + '</div>';
   return h + '</div></section>';
+}
+/* ── 購物模式依店內區域排序（3.3）：同一家店裡，照走道順序排（蔬果→肉→冷藏→冷凍…），少走回頭路。
+   每家店的順序可以自己調，存在這台裝置。 ── */
+const AREAS = [
+  { id: 'produce', name: '蔬果', cats: ['fruit', 'veg'] },
+  { id: 'meat', name: '肉品', cats: ['meat'] },
+  { id: 'chilled', name: '冷藏・乳品・蛋', cats: ['milk', 'yogurt', 'egg', 'cheese'] },
+  { id: 'frozen', name: '冷凍', cats: ['frozen'] },
+  { id: 'bakery', name: '麵包', cats: ['bread'] },
+  { id: 'dry', name: '米・麵・穀片', cats: ['rice', 'noodle', 'oat'] },
+  { id: 'season', name: '油・調味', cats: ['oil', 'soy'] },
+  { id: 'drink', name: '飲料・咖啡・茶', cats: ['water', 'coffee', 'tea'] },
+  { id: 'clean', name: '清潔用品', cats: ['laundry', 'dish', 'trash', 'wrap'] },
+  { id: 'paper', name: '紙類', cats: ['tissue', 'towel'] },
+  { id: 'care', name: '個人清潔', cats: ['shower', 'shampoo', 'toothpaste', 'pad'] },
+  { id: 'misc', name: '其他', cats: ['pet', 'battery', 'other'] },
+];
+const AREA_OF = {}; AREAS.forEach(a => a.cats.forEach(c => { AREA_OF[c] = a.id; }));
+const LS_ROUTE = 'restock.route.';
+function routeOf(store) {
+  let saved = []; try { saved = JSON.parse(localStorage.getItem(LS_ROUTE + store) || '[]'); } catch (e) { saved = []; }
+  const ids = AREAS.map(a => a.id), out = (Array.isArray(saved) ? saved : []).filter(x => ids.includes(x));
+  ids.forEach(x => { if (!out.includes(x)) out.push(x); });
+  return out;
+}
+function itemArea(it) { const c = prodOf(it).cat || it.cat; return AREA_OF[c] || AREA_OF[guessCat(prodOf(it).name)] || 'misc'; }
+// 照區域排好，並在區域換的地方加小標題
+function areaRows(items, store, locked) {
+  const order = routeOf(store), rank = a => order.indexOf(a);
+  const sorted = items.slice().sort((a, b) => rank(itemArea(a)) - rank(itemArea(b)) || (a.createdAt || 0) - (b.createdAt || 0));
+  const areas = new Set(sorted.map(itemArea));
+  if (areas.size < 2) return '<div class="srows">' + sorted.map(it => shopRow(it, locked)).join('') + '</div>';
+  let h = '', cur = null;
+  sorted.forEach(it => {
+    const a = itemArea(it);
+    if (a !== cur) { if (cur) h += '</div>'; cur = a; h += '<p class="area-sub">' + esc(AREAS.find(x => x.id === a).name) + '</p><div class="srows">'; }
+    h += shopRow(it, locked);
+  });
+  return h + '</div>';
+}
+function openRoute(store) {
+  const order = routeOf(store);
+  openSheet({ title: (store === 'other' ? '' : storeOf(store).name + '：') + '走道順序', html: '<p class="help">照你在店裡走的順序排，購物模式就會照這個順序列出要買的東西。只存在這台裝置。</p><div class="route" data-store="' + esc(store) + '">' +
+    order.map((id, i) => { const a = AREAS.find(x => x.id === id); return '<div class="route-row"><b>' + esc(a.name) + '<small>' + a.cats.map(c => esc(catOf(c).name)).join('、') + '</small></b>' +
+      '<button data-act="route-mv" data-i="' + i + '" data-d="-1" aria-label="往前：' + esc(a.name) + '"' + (i ? '' : ' disabled') + '>↑</button><button data-act="route-mv" data-i="' + i + '" data-d="1" aria-label="往後：' + esc(a.name) + '"' + (i < order.length - 1 ? '' : ' disabled') + '>↓</button></div>'; }).join('') +
+    '</div><div class="form-actions"><button class="btn-link" data-act="route-reset" data-store="' + esc(store) + '">恢復預設順序</button></div>', store });
+}
+function routeMove(i, dir) {
+  const store = SHEET && SHEET.store; if (!store) return;
+  const order = routeOf(store), j = i + dir; if (j < 0 || j >= order.length) return;
+  const t = order[i]; order[i] = order[j]; order[j] = t;
+  try { localStorage.setItem(LS_ROUTE + store, JSON.stringify(order)); } catch (e) { /* 忽略 */ }
+  openRoute(store); scheduleRender();
 }
 function shopRow(it, locked) {
   const p = prodOf(it), sub = subLine(p);
@@ -3240,6 +3306,9 @@ const ACT = {
   'remind-clear': () => patch('lists', CUR_LIST, { remindAt: null }),
   'copy-text': () => { const l = D.lists[CUR_LIST]; if (l) copyText(listText(Object.assign({}, l, { _id: CUR_LIST }))); },
   'list-more': () => openListMore(),
+  'route': a => openRoute(a.dataset.store),
+  'route-mv': a => routeMove(+a.dataset.i, +a.dataset.d),
+  'route-reset': a => { try { localStorage.removeItem(LS_ROUTE + a.dataset.store); } catch (e) { /* 忽略 */ } openRoute(a.dataset.store); scheduleRender(); },
   'price': a => openPrice(itemIdOf(a)),
   'price-store': a => { $$('[data-act="price-store"]').forEach(b => b.setAttribute('aria-pressed', b === a)); },
   'price-clear': () => { const f = $('#price-form'); if (!f) return; const id = f.dataset.item; closeSheet(true); if (D.items[id]) patch('items', id, { price: null, priceStore: null }); },
