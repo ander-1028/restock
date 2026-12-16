@@ -798,6 +798,22 @@ main.has-cobar ~ .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
 .cyc-links{display:flex;gap:8px 14px;flex-wrap:wrap;margin-top:10px}
 /* 商品資料底部「加入購買清單」：貼齊面板最底下、左右整寬，下面的內容不會從按鈕底下露出來 */
 .sheet .pd-buy{z-index:3;bottom:calc(-28px - env(safe-area-inset-bottom,0px));margin:24px calc(-1 * max(20px,env(safe-area-inset-right,0px))) calc(-28px - env(safe-area-inset-bottom,0px)) calc(-1 * max(20px,env(safe-area-inset-left,0px)));padding:18px max(20px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));background:linear-gradient(to top,var(--bg) calc(100% - 18px),transparent)}
+/* 3.2：價格紀錄 */
+.srow-price{flex:none;border-radius:999px;padding:6px 10px;font-size:13px;font-weight:600;color:var(--fg-2);border:1px dashed var(--line)}
+.srow-price.has{border-style:solid;color:var(--fg);background:var(--tile)}
+.price-in{display:flex;align-items:center;gap:8px;font-size:22px}
+.price-in input{font-size:22px;max-width:180px}
+.pr-table{width:100%;border-collapse:collapse;font-size:15px}
+.pr-table td{padding:6px 0;border-bottom:1px solid var(--line-soft)}
+.pr-table td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.pr-best{color:var(--ok,#1a7f45);font-weight:700}
+.spend-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:18px;margin-bottom:20px;display:grid;gap:12px}
+.spend-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.spend-top strong{font-size:30px;font-variant-numeric:tabular-nums}
+.spend-bars{display:grid;gap:6px}
+.spend-bar{display:grid;grid-template-columns:64px 1fr 92px;align-items:center;gap:8px;font-size:14px}
+.spend-bar i{display:block;height:10px;border-radius:5px;background:var(--accent,#2e9d6a);min-width:2px}
+.spend-bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 /* 3.1：清單頁的「⋯」選單 */
 a.buy-row{text-decoration:none;color:inherit}
 .shop-top .tr{display:flex;gap:8px;align-items:center}
@@ -825,7 +841,7 @@ a.buy-row{text-decoration:none;color:inherit}
   </div>
 </header>
 <main id="app"></main>
-<footer class="foot"><div class="wrap"><p>購清楚・版本 3.1（新建清單只要填名稱、出口收進「⋯」、商品少用的資料收進「更多資料」）</p><p id="foot-mode">正在連線…</p></div></footer>
+<footer class="foot"><div class="wrap"><p>購清楚・版本 3.2（價格紀錄：記單價、比各店價格、每月花多少）</p><p id="foot-mode">正在連線…</p></div></footer>
 <div class="cobar" id="cobar" hidden></div>
 <div id="sheet-root"></div>
 <div id="overlay-root"></div>
@@ -856,7 +872,11 @@ var EN = {
   '加到 Google 日曆': 'Add to Google Calendar', '先在「編輯」設定期限或提醒時間': 'Set a due date or reminder in “Edit” first', '複製清單文字': 'Copy list text',
   '期限、提醒、一起編輯': 'Due date, reminder, editors', '打開編輯畫面': 'Open edit view', '期限與提醒': 'Due date & reminder',
   '傳給對方、Email、行事曆、複製文字都在右上角的「⋯」。': 'Send, email, calendar and copy are in the “⋯” menu at the top right.',
-  '更多資料': 'More details', '更多資料：條碼、Item 編號、價籤照片': 'More: barcode, item number, price tag photo', '名稱': 'Name', '什麼時候要買好': 'When it’s needed by', '要不要提醒': 'Reminder', '邀請一起編輯': 'Invite editors',
+  '更多資料': 'More details', '＄記價': '$ Price', '多少錢？': 'how much?', '單價（一個多少錢）': 'Unit price (each)', '在哪裡買的': 'Where you bought it',
+  '清除這筆價格': 'Clear this price', '價格': 'Price', '・最便宜': ' · cheapest', '最近': 'Latest', '最低': 'Lowest', '每月花費': 'Monthly spending',
+  '本月花費（有記價格的）': 'This month (items with prices)', '上個月': 'Last month', '買過的清單、每月花多少，一鍵再買一次。': 'Past lists and monthly spending. Buy again in one tap.',
+  '買到東西後，在清單「已買」那一列按「＄記價」記下單價，這裡就會算出每月花多少、哪家比較便宜。': 'After buying, tap “$ Price” on a bought item to record its unit price. This shows monthly spending and which store is cheaper.',
+  '請輸入單價，例如 89': 'Enter the unit price, e.g. 89', '記好了：': 'Saved: ', '上次：': 'Last: ', '買了': 'Bought', '小計': 'subtotal', '更多資料：條碼、Item 編號、價籤照片': 'More: barcode, item number, price tag photo', '名稱': 'Name', '什麼時候要買好': 'When it’s needed by', '要不要提醒': 'Reminder', '邀請一起編輯': 'Invite editors',
   '期限、提醒、邀請（選填，之後也能在清單裡改）': 'Due date, reminder, invites (optional, can change later)',
   '要分開買的時候用，例如聚會；平常直接在首頁打字就好': 'For separate trips like a party; normally just type on the home page',
   '只改這張清單裡的這一項。品牌、規格、照片要改的話：': 'Only changes this item in this list. To change brand, size or photo:',
@@ -2174,8 +2194,80 @@ function shopRow(it, locked) {
       '<button class="srow-main" data-act="clerk" aria-label="給店員看「' + esc(p.name) + '」">' +
         '<span class="th">' + thumbInner(p) + '</span>' +
         '<span class="srow-txt"><b>' + esc(p.name) + ' <span class="x">× ' + it.qty + '</span></b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span>' + tag + '</button>' +
+      (it.state === 'bought' && !p.sample ? '<button class="srow-price' + (it.price ? ' has' : '') + '" data-act="price" aria-label="記「' + esc(p.name) + '」的單價">' + (it.price ? '$' + fmtMoney(it.price) : '＄記價') + '</button>' : '') +
       (locked ? '' : '<button class="srow-why" data-act="why" aria-label="沒買到：' + esc(p.name) + '">⋯</button>') +
     '</div></div>';
+}
+/* ── 價格紀錄（3.2）：買到之後記單價，存在清單項目原本的 jsonb（price、priceStore），不改資料表。
+   用來比各店價格（商品資料）和看每月花多少（購買紀錄）。 ── */
+const fmtMoney = n => { n = Math.round(+n * 100) / 100; return n.toLocaleString('en-US', { maximumFractionDigits: 2 }); };
+function boughtTime(it) { const l = D.lists[it.listId]; return l && listStatus(l) === 'done' ? (l.notifyAt || l.checkoutAt || it.boughtAt || it.at) : (it.boughtAt || it.at); }
+function priceStoreOf(it) { return it.priceStore || itemStore(it); }
+// 有記價格的購買：[{ pid, store, price, qty, t }]，新的在前
+function priceRecs(pid) {
+  const out = [];
+  for (const k in D.items) {
+    const it = D.items[k];
+    if (it.state !== 'bought' || it.sample || !(it.price > 0)) continue;
+    if (pid && it.productId !== pid) continue;
+    out.push({ id: k, pid: it.productId, store: priceStoreOf(it), price: +it.price, qty: it.qty || 1, t: boughtTime(it) || 0 });
+  }
+  return out.sort((a, b) => b.t - a.t);
+}
+function openPrice(id) {
+  const it = D.items[id]; if (!it || !guard()) return;
+  const p = prodOf(it), st = priceStoreOf(it);
+  const last = priceRecs(it.productId).filter(r => r.id !== id);
+  const lastHere = last.find(r => r.store === st);
+  openSheet({ title: '「' + p.name + '」多少錢？', focusFirst: true, html: '<form class="form" id="price-form" data-item="' + esc(id) + '" novalidate>' +
+    '<label class="field"><span>單價（一個多少錢）</span><div class="price-in">NT$<input id="price-v" type="number" inputmode="decimal" min="0" step="any" value="' + (it.price || '') + '" placeholder="' + (lastHere ? fmtMoney(lastHere.price) : '例：89') + '" autocomplete="off"></div>' +
+    '<p class="help" id="price-sum">' + (it.qty > 1 ? '買了 ' + it.qty + ' 個' : '') + '</p></label>' +
+    '<fieldset class="field"><legend>在哪裡買的</legend><div class="chips">' + STORES.map(x => '<button type="button" class="chip" data-act="price-store" data-store="' + x.id + '" aria-pressed="' + (x.id === st) + '">' + x.name + '</button>').join('') + '</div></fieldset>' +
+    (last.length ? '<p class="help">上次：' + last.slice(0, 3).map(r => storeOf(r.store).name + ' $' + fmtMoney(r.price) + '（' + fmtDay(r.t) + '）').join('、') + '</p>' : '') +
+    '<div class="form-actions"><button type="submit" class="btn btn-primary btn-wide">儲存</button>' + (it.price ? '<button type="button" class="btn-link" data-act="price-clear">清除這筆價格</button>' : '') + '</div></form>' });
+  priceSum();
+}
+function priceSum() {
+  const i = $('#price-v'), h = $('#price-sum'), f = $('#price-form'); if (!i || !h || !f) return;
+  const it = D.items[f.dataset.item]; if (!it) return;
+  const v = parseFloat(i.value);
+  h.textContent = it.qty > 1 ? '買了 ' + it.qty + ' 個' + (v > 0 ? '，小計 NT$' + fmtMoney(v * it.qty) : '') : '';
+}
+function savePrice() {
+  const f = $('#price-form'); if (!f) return;
+  const id = f.dataset.item, it = D.items[id]; if (!it) return;
+  const v = parseFloat($('#price-v').value);
+  if (!(v > 0) || v > 1e6) { toast('請輸入單價，例如 89'); $('#price-v').focus(); return; }
+  const sb = $('[data-act="price-store"][aria-pressed="true"]');
+  closeSheet(true);
+  patch('items', id, { price: Math.round(v * 100) / 100, priceStore: sb ? sb.dataset.store : priceStoreOf(it) });
+  toast('記好了：' + prodOf(it).name + ' $' + fmtMoney(v));
+}
+function fmtDay(ms) { const d = new Date(ms); return (d.getMonth() + 1) + '/' + d.getDate(); }
+// 商品資料裡的「價格」：各店最近一次和最低價
+function priceFact(pid) {
+  const rs = priceRecs(pid); if (!rs.length) return '';
+  const by = {};
+  rs.forEach(r => { const b = by[r.store] || (by[r.store] = { last: r, min: r.price, n: 0 }); b.n++; b.min = Math.min(b.min, r.price); });
+  const ids = Object.keys(by).sort((a, b) => by[a].last.price - by[b].last.price);
+  const best = ids.length > 1 ? ids[0] : null;
+  const rows = ids.map(s => '<tr><td' + (s === best ? ' class="pr-best"' : '') + '>' + esc(storeOf(s).name) + (s === best ? '・最便宜' : '') + '</td><td>最近 $' + fmtMoney(by[s].last.price) + '（' + fmtDay(by[s].last.t) + '）' + (by[s].n > 1 && by[s].min < by[s].last.price ? '<br><small class="muted">最低 $' + fmtMoney(by[s].min) + '</small>' : '') + '</td></tr>').join('');
+  return '<div class="fact"><dt>價格</dt><dd><table class="pr-table">' + rows + '</table>' + (best ? '<p class="help">' + esc(storeOf(best).name) + '目前比較便宜，比' + esc(storeOf(ids[ids.length - 1]).name) + '少 $' + fmtMoney(by[ids[ids.length - 1]].last.price - by[best].last.price) + '。</p>' : '') + '</dd></div>';
+}
+// 購買紀錄頁上方：每月花多少
+function spendCard() {
+  const rs = priceRecs(null); if (!rs.length) return '<div class="spend-card reveal"><strong>每月花費</strong><p class="muted">買到東西後，在清單「已買」那一列按「＄記價」記下單價，這裡就會算出每月花多少、哪家比較便宜。</p></div>';
+  const mk = t => { const d = new Date(t); return d.getFullYear() * 100 + d.getMonth() + 1; };
+  const now = new Date(), cur = now.getFullYear() * 100 + now.getMonth() + 1;
+  const months = []; for (let i = 5; i >= 0; i--) { const d = new Date(now.getFullYear(), now.getMonth() - i, 1); months.push(d.getFullYear() * 100 + d.getMonth() + 1); }
+  const sum = {}, byStore = {};
+  rs.forEach(r => { const m = mk(r.t), v = r.price * r.qty; sum[m] = (sum[m] || 0) + v; if (m === cur) byStore[r.store] = (byStore[r.store] || 0) + v; });
+  const max = Math.max(1, ...months.map(m => sum[m] || 0));
+  const prev = months[4];
+  const stores = Object.keys(byStore).sort((a, b) => byStore[b] - byStore[a]);
+  return '<div class="spend-card reveal"><div class="spend-top"><span><small class="muted">本月花費（有記價格的）</small><br><strong>NT$' + fmtMoney(sum[cur] || 0) + '</strong></span><span class="muted">上個月 NT$' + fmtMoney(sum[prev] || 0) + '</span></div>' +
+    (stores.length ? '<p class="muted">' + stores.map(s => esc(storeOf(s).name) + ' $' + fmtMoney(byStore[s])).join('・') + '</p>' : '') +
+    '<div class="spend-bars">' + months.map(m => '<div class="spend-bar"><span>' + (m % 100) + ' 月</span><i style="width:' + Math.round((sum[m] || 0) / max * 100) + '%"></i><span>$' + fmtMoney(sum[m] || 0) + '</span></div>').join('') + '</div></div>';
 }
 function openWhy(id) {
   const it = D.items[id]; if (!it) return;
@@ -2383,8 +2475,9 @@ function productResults() {
 /* ── 紀錄 ── */
 function viewHistory() {
   const done = allLists().filter(l => listStatus(l) === 'done').sort((a, b) => (b.notifyAt || b.at || 0) - (a.notifyAt || a.at || 0));
-  let h = '<section class="band hero sm"><div class="wrap"><h1 class="hero-title' + R() + '">購買紀錄</h1><p class="tagline' + R(1) + '">買過的清單，一鍵再買一次。</p></div></section>';
+  let h = '<section class="band hero sm"><div class="wrap"><h1 class="hero-title' + R() + '">購買紀錄</h1><p class="tagline' + R(1) + '">買過的清單、每月花多少，一鍵再買一次。</p></div></section>';
   h += '<section class="band alt"><div class="wrap">';
+  if (ready()) h += spendCard();
   if (!ready()) h += '<div class="empty"><p class="muted">讀取中…</p></div>';
   else if (!done.length) h += '<div class="empty reveal"><h3>還沒有紀錄</h3><p class="muted">清單結帳後過 2 分鐘，就會出現在這裡。</p></div>';
   else h += '<div class="hist">' + done.map(l => {
@@ -2649,7 +2742,7 @@ function productHtml(pid) {
     (subLine(p) ? '<p class="pd-sub">' + subLine(p) + '</p>' : '') +
     '<div class="pd-acts"><button class="btn btn-primary" data-act="clerk-product" data-pid="' + esc(pid) + '">給店員看</button><button class="btn btn-secondary" data-act="edit-product" data-pid="' + esc(pid) + '">編輯</button>' + (cl && !inCur ? '<button class="btn-link" data-act="add-to-cur" data-pid="' + esc(pid) + '">加到這張清單 ›</button>' : '') + '</div>' +
     productTip(p, pid) +
-    '<dl class="facts">' + cycleFact(pid) + '<div class="fact"><dt>在哪買</dt><dd>' + esc(stores) + '</dd></div>' +
+    '<dl class="facts">' + cycleFact(pid) + priceFact(pid) + '<div class="fact"><dt>在哪買</dt><dd>' + esc(stores) + '</dd></div>' +
     (p.barcode ? '<div class="fact"><dt>條碼</dt><dd><div class="bc-box"><svg data-bc="' + esc(p.barcode) + '" data-h="64" data-w="1.8"></svg></div></dd></div>' : '') +
     '<div class="fact"><dt>缺貨時</dt><dd>' + (p.sub ? '可以買同品類其他牌子' : '不可替代，缺貨就先不買') + '</dd></div>' +
     (p.note ? '<div class="fact"><dt>備註</dt><dd>' + esc(p.note) + '</dd></div>' : '') +
@@ -2759,7 +2852,8 @@ function saveEditor() {
   if (!d.name) { toast('請填品名'); $('#ed-name').focus(); return; }
   if (!d.stores.includes('costco')) { d.itemNo = ''; d.tagPhoto = ''; }
   const id = ED.pid || uid();
-  const body = { cat: d.cat, name: d.name, noAsk: !!d.noAsk, quick: !!d.quick, brand: d.brand, spec: d.spec, stores: d.stores, itemNo: d.itemNo, barcode: d.barcode, sub: !!d.sub, note: d.note, photo: d.photo || '', tagPhoto: d.tagPhoto || '', backPhoto: d.backPhoto || '', sample: !!d.sample, createdAt: d.createdAt || Date.now() };
+  const body = Object.assign({}, ED.pid ? D.products[ED.pid] : {}, { cat: d.cat, name: d.name, noAsk: !!d.noAsk, quick: !!d.quick, brand: d.brand, spec: d.spec, stores: d.stores, itemNo: d.itemNo, barcode: d.barcode, sub: !!d.sub, note: d.note, photo: d.photo || '', tagPhoto: d.tagPhoto || '', backPhoto: d.backPhoto || '', sample: !!d.sample, createdAt: d.createdAt || Date.now() });
+  delete body.by; delete body.at;
   put('products', id, body);
   // 同步清單項目上的名稱，避免商品被刪後紀錄只剩「已刪除的商品」
   Object.keys(D.items).forEach(k => { const it = D.items[k]; if (it.productId === id && (it.name !== body.name || it.cat !== body.cat) && listStatus(D.lists[it.listId]) === 'active') patch('items', k, { name: body.name, cat: body.cat }); });
@@ -3146,6 +3240,9 @@ const ACT = {
   'remind-clear': () => patch('lists', CUR_LIST, { remindAt: null }),
   'copy-text': () => { const l = D.lists[CUR_LIST]; if (l) copyText(listText(Object.assign({}, l, { _id: CUR_LIST }))); },
   'list-more': () => openListMore(),
+  'price': a => openPrice(itemIdOf(a)),
+  'price-store': a => { $$('[data-act="price-store"]').forEach(b => b.setAttribute('aria-pressed', b === a)); },
+  'price-clear': () => { const f = $('#price-form'); if (!f) return; const id = f.dataset.item; closeSheet(true); if (D.items[id]) patch('items', id, { price: null, priceStore: null }); },
   'more-carrier': () => { closeSheet(true); ACT['co-carrier'](); },
   'more-edit': () => { closeSheet(true); ACT['list-edit'](); },
   'list-leave': () => {
@@ -3535,6 +3632,7 @@ overlayRoot.addEventListener('touchend', e => {
   if (dx < -60) ACT['clerk-next'](); else if (dx > 60) ACT['clerk-prev']();
 }, { passive: true });
 document.addEventListener('input', e => {
+  if (e.target && e.target.id === 'price-v') { priceSum(); return; }
   const t = e.target;
   if (t.id === 'qa-in') { QA.q = t.value; const sg = $('#qa-sug'); if (sg) sg.innerHTML = qaSugHtml(); }
   else if (t.id === 'pd-q') { PF.q = t.value; const r = $('#pd-results'); if (r) r.innerHTML = productResults(); }
@@ -3560,6 +3658,7 @@ document.addEventListener('submit', e => {
   else if (f.id === 'nl-form') createList();
   else if (f.id === 'fb-form') sendFeedback();
   else if (f.id === 'ed-form') saveEditor();
+  else if (f.id === 'price-form') savePrice();
   else if (f.id === 'login-form') {
     const em = ($('#login-email').value || '').trim().toLowerCase();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { toast('請輸入正確的 Email'); return; }
