@@ -6,6 +6,11 @@
 <meta name="theme-color" content="#f1f8f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1a16" media="(prefers-color-scheme: dark)">
 <title>購清楚</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="購清楚">
 <script>try { var t = localStorage.getItem('restock.theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -849,7 +854,7 @@ a.buy-row{text-decoration:none;color:inherit}
   </div>
 </header>
 <main id="app"></main>
-<footer class="foot"><div class="wrap"><p>購清楚・版本 3.3（購物模式照店內區域排序，可自己調走道順序）</p><p id="foot-mode">正在連線…</p></div></footer>
+<footer class="foot"><div class="wrap"><p>購清楚・版本 3.4（手機推播：提醒、家人買好了、家人加了東西）</p><p id="foot-mode">正在連線…</p></div></footer>
 <div class="cobar" id="cobar" hidden></div>
 <div id="sheet-root"></div>
 <div id="overlay-root"></div>
@@ -880,7 +885,14 @@ var EN = {
   '加到 Google 日曆': 'Add to Google Calendar', '先在「編輯」設定期限或提醒時間': 'Set a due date or reminder in “Edit” first', '複製清單文字': 'Copy list text',
   '期限、提醒、一起編輯': 'Due date, reminder, editors', '打開編輯畫面': 'Open edit view', '期限與提醒': 'Due date & reminder',
   '傳給對方、Email、行事曆、複製文字都在右上角的「⋯」。': 'Send, email, calendar and copy are in the “⋯” menu at the top right.',
-  '更多資料': 'More details', '蔬果': 'Produce', '冷藏・乳品・蛋': 'Chilled · dairy · eggs', '冷凍': 'Frozen', '麵包': 'Bakery', '米・麵・穀片': 'Rice · noodles · cereal',
+  '更多資料': 'More details', '手機推播': 'Phone notifications', '開啟推播': 'Turn on notifications', '傳一則測試通知': 'Send a test notification',
+  '關掉這支手機的推播': 'Turn off on this phone', '設定中…': 'Setting up…', '檢查中…': 'Checking…', '登入雲端版之後才能開推播。': 'Sign in to the cloud version to turn on notifications.',
+  '已開啟。提醒時間到了、家人買好了、家人在共用清單加了東西，都會跳通知。': 'On. You get notified when a reminder is due, when family finishes shopping, or adds items to a shared list.',
+  '提醒時間到了、家人買好了、家人在共用清單加了東西，手機會跳通知。每支手機要各自開一次。': 'Get notified when a reminder is due, when family finishes shopping, or adds items to a shared list. Turn it on once on each phone.',
+  'iPhone 要先把購清楚加到主畫面：用 Safari 打開這頁，按下方「分享」→「加入主畫面」，再從主畫面的圖示打開，這裡就會出現「開啟推播」（iOS 16.4 以上）。': 'On iPhone, first add SpotOn to your Home Screen: open this page in Safari, tap Share → Add to Home Screen, then open it from the icon (iOS 16.4+).',
+  '這個瀏覽器不支援推播。Android 用 Chrome、iPhone 用 Safari 加到主畫面後再試。': 'This browser doesn’t support notifications. Use Chrome on Android, or add to Home Screen from Safari on iPhone.',
+  '這支手機擋掉了購清楚的通知。到手機的「設定」→「通知」把購清楚打開，再回來這裡。': 'Notifications are blocked on this phone. Allow them in your phone’s Settings → Notifications, then come back.',
+  '清單、商品、打勾、缺貨處理、給店員看、載具結帳、相機掃條碼、價格紀錄、手機推播、Email、行事曆都可以用。': 'Lists, products, ticking off, out-of-stock handling, showing staff, carrier checkout, barcode scanning, price log, notifications, email and calendar all work.', '蔬果': 'Produce', '冷藏・乳品・蛋': 'Chilled · dairy · eggs', '冷凍': 'Frozen', '麵包': 'Bakery', '米・麵・穀片': 'Rice · noodles · cereal',
   '油・調味': 'Oil · seasoning', '飲料・咖啡・茶': 'Drinks · coffee · tea', '清潔用品': 'Cleaning', '紙類': 'Paper', '個人清潔': 'Personal care',
   '走道順序': 'aisle order', '照店裡區域排好了・調整走道順序 ›': 'Sorted by store area · adjust aisle order ›', '恢復預設順序': 'Reset to default',
   '照你在店裡走的順序排，購物模式就會照這個順序列出要買的東西。只存在這台裝置。': 'Arrange areas in the order you walk the store. Shopping mode lists items in this order. Saved on this device.',
@@ -1495,6 +1507,7 @@ function put(col, id, obj) {
   if (!guard()) return Promise.resolve();
   const body = Object.assign({}, obj, { by: ME || 'local', at: Date.now() });
   const isNew = !D[col][id];
+  if (col === 'items' && isNew) pushQueueAdded(body.listId, body.name);
   if (!body.owner) body.owner = (D[col][id] && (D[col][id].owner || D[col][id].createdBy)) || ME || 'local';
   D[col] = Object.assign({}, D[col], { [id]: body });
   scheduleRender();
@@ -2578,9 +2591,97 @@ function viewMe() {
     '</div>' +
     '<div class="tile reveal"><h3>使用教學</h3><p>半分鐘的操作示範：怎麼開清單、加要買的東西，還有拍照、讀條碼讓東西買得更準。</p><div class="chips"><button class="btn btn-sm btn-primary" data-act="tour">播放教學</button>' + (hasSample ? '<button class="btn btn-sm btn-danger" data-act="samples-clear">' + (ARMED && ARMED.key === 'samples' && Date.now() < ARMED.until ? '再按一次確定清除' : '清除範例') + '</button>' : '') + '</div></div>' +
     '<div class="tile reveal"><h3>回報問題／給意見</h3><p>遇到怪怪的地方、或希望多一個功能，直接寫給我們。</p><div class="chips"><button class="btn btn-sm btn-primary" data-act="feedback">回報問題</button></div></div>' +
-    '<div class="tile reveal"><h3>這一版能做什麼</h3><p>清單、商品、打勾、缺貨處理、給店員看、載具結帳、相機掃條碼、Email、行事曆都可以用。</p><p>還沒有：手機推播通知。之後再加。</p></div>' +
+    pushTile() +
+    '<div class="tile reveal"><h3>這一版能做什麼</h3><p>清單、商品、打勾、缺貨處理、給店員看、載具結帳、相機掃條碼、價格紀錄、手機推播、Email、行事曆都可以用。</p></div>' +
     '</div></div></section>';
   return h;
+}
+
+/* ── 手機推播（3.4）：service worker（sw.js）收通知；訂閱存在 push_subs 表；
+   Supabase 的 push 函式負責送：提醒時間到了、家人買好了、家人在共用清單加了東西。
+   iPhone 要先「加入主畫面」，從主畫面打開才能開推播（iOS 16.4 以上）。 ── */
+const VAPID_PUBLIC = 'BOBoBbwD2v6iU3D8cvXM1qiQgexhmlmZS6dRFWPdQHjSyxX6jcaBS3R7vCTYm2QqiQVbwToaQoMYY_UF62gwF5Q';
+const IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const STANDALONE = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+const PUSH = { state: 'unknown' }; // unknown | unsupported | ios-home | off | busy | on | denied
+let SW_REG = null;
+function swRegister() {
+  if (!('serviceWorker' in navigator) || location.protocol !== 'https:') return Promise.resolve(null);
+  return navigator.serviceWorker.register('sw.js').then(r => (SW_REG = r)).catch(() => null);
+}
+async function pushCheck() {
+  try {
+    if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) PUSH.state = IS_IOS && !STANDALONE ? 'ios-home' : 'unsupported';
+    else if (Notification.permission === 'denied') PUSH.state = 'denied';
+    else {
+      const r = SW_REG || await swRegister();
+      if (!r) PUSH.state = 'unsupported';
+      else { const sub = await r.pushManager.getSubscription(); PUSH.state = sub && Notification.permission === 'granted' ? 'on' : 'off'; }
+    }
+  } catch (e) { PUSH.state = 'unsupported'; }
+  if (VIEW === 'me') scheduleRender();
+}
+function b64u(v) { const b = atob((v + '='.repeat((4 - v.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); }
+async function pushOn() {
+  if (MODE !== 'cloud' || !SB) { toast('登入雲端版之後才能開推播'); return; }
+  if (!('Notification' in window)) { toast('這個瀏覽器不支援推播'); return; }
+  const permP = Notification.requestPermission(); // 要在按下去的當下問，iPhone 才會跳出詢問
+  PUSH.state = 'busy'; scheduleRender();
+  try {
+    const perm = await permP;
+    if (perm !== 'granted') { PUSH.state = perm === 'denied' ? 'denied' : 'off'; scheduleRender(); return; }
+    const r = SW_REG || await swRegister(); if (!r) throw new Error('service worker 沒有啟動');
+    await navigator.serviceWorker.ready;
+    const sub = (await r.pushManager.getSubscription()) || await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(VAPID_PUBLIC) });
+    const { error } = await SB.from('push_subs').upsert({ endpoint: sub.endpoint, email: ME, sub: sub.toJSON(), ua: navigator.userAgent.slice(0, 300) });
+    if (error) throw error;
+    PUSH.state = 'on'; scheduleRender();
+    pushTest();
+  } catch (e) { PUSH.state = 'off'; scheduleRender(); toast('開推播失敗：' + ((e && e.message) || e), 6000); }
+}
+async function pushOff() {
+  try {
+    const r = SW_REG || await swRegister(); const sub = r && await r.pushManager.getSubscription();
+    if (sub) { if (SB) await SB.from('push_subs').delete().eq('endpoint', sub.endpoint); await sub.unsubscribe(); }
+  } catch (e) { /* 忽略 */ }
+  PUSH.state = 'off'; scheduleRender(); toast('這支手機的推播關掉了');
+}
+function pushTest() {
+  if (!SB) return;
+  SB.functions.invoke('push', { body: { type: 'test' } }).then(({ data, error }) => {
+    if (error) toast('測試通知沒送出：' + (error.message || ''), 5000);
+    else if (!(data && data.sent)) toast('測試通知沒送出，過一下再試一次', 4000);
+    else toast('送出一則測試通知，幾秒內會跳出來');
+  }).catch(() => toast('測試通知沒送出', 4000));
+}
+// 在有別人的清單加東西：30 秒內加的合成一則，告訴其他人
+const PUSH_Q = {};
+function pushQueueAdded(listId, name) {
+  if (MODE !== 'cloud' || !SB) return;
+  const l = D.lists[listId]; if (!l || l.sample) return;
+  const others = membersOf(listId).some(m => m.email !== ME) || (listOwner(l) && listOwner(l) !== ME);
+  if (!others) return;
+  const q = PUSH_Q[listId] || (PUSH_Q[listId] = { names: [], n: 0, t: null });
+  q.n++; if (name && q.names.length < 5 && !q.names.includes(name)) q.names.push(name);
+  clearTimeout(q.t); q.t = setTimeout(() => pushFlush(listId), 30000);
+}
+function pushFlush(listId) {
+  const q = PUSH_Q[listId]; if (!q) return; delete PUSH_Q[listId]; clearTimeout(q.t);
+  if (SB) SB.functions.invoke('push', { body: { type: 'added', listId, n: q.n, names: q.names } }).catch(() => {});
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') Object.keys(PUSH_Q).forEach(pushFlush); });
+function pushTile() {
+  const st = PUSH.state;
+  let p, btn = '';
+  if (MODE !== 'cloud') p = '登入雲端版之後才能開推播。';
+  else if (st === 'ios-home') p = 'iPhone 要先把購清楚加到主畫面：用 Safari 打開這頁，按下方「分享」→「加入主畫面」，再從主畫面的圖示打開，這裡就會出現「開啟推播」（iOS 16.4 以上）。';
+  else if (st === 'unsupported') p = '這個瀏覽器不支援推播。Android 用 Chrome、iPhone 用 Safari 加到主畫面後再試。';
+  else if (st === 'denied') p = '這支手機擋掉了購清楚的通知。到手機的「設定」→「通知」把購清楚打開，再回來這裡。';
+  else if (st === 'on') { p = '已開啟。提醒時間到了、家人買好了、家人在共用清單加了東西，都會跳通知。'; btn = '<button class="btn btn-sm btn-secondary" data-act="push-test">傳一則測試通知</button><button class="btn btn-sm btn-secondary" data-act="push-off">關掉這支手機的推播</button>'; }
+  else if (st === 'busy') p = '設定中…';
+  else if (st === 'unknown') p = '檢查中…';
+  else { p = '提醒時間到了、家人買好了、家人在共用清單加了東西，手機會跳通知。每支手機要各自開一次。'; btn = '<button class="btn btn-sm btn-primary" data-act="push-on">開啟推播</button>'; }
+  return '<div class="tile reveal"><h3>手機推播</h3><p>' + p + '</p>' + (btn ? '<div class="chips">' + btn + '</div>' : '') + '</div>';
 }
 
 /* ── 登入 ── */
@@ -3306,6 +3407,9 @@ const ACT = {
   'remind-clear': () => patch('lists', CUR_LIST, { remindAt: null }),
   'copy-text': () => { const l = D.lists[CUR_LIST]; if (l) copyText(listText(Object.assign({}, l, { _id: CUR_LIST }))); },
   'list-more': () => openListMore(),
+  'push-on': () => pushOn(),
+  'push-off': () => pushOff(),
+  'push-test': () => pushTest(),
   'route': a => openRoute(a.dataset.store),
   'route-mv': a => routeMove(+a.dataset.i, +a.dataset.d),
   'route-reset': a => { try { localStorage.removeItem(LS_ROUTE + a.dataset.store); } catch (e) { /* 忽略 */ } openRoute(a.dataset.store); scheduleRender(); },
@@ -3784,6 +3888,7 @@ $('#file-in').addEventListener('change', async e => {
 
 /* ───────── 啟動 ───────── */
 async function boot() {
+  swRegister().then(pushCheck);
   const h = (location.hash || '').slice(1);
   if (['lists', 'products', 'history', 'me'].includes(h)) VIEW = h;
   if (/error_description=/.test(h)) {

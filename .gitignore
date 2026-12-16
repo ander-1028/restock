@@ -4,3 +4,13 @@
 !.gitignore
 !google/
 !google/index.html
+!sw.js
+!manifest.webmanifest
+!icons/
+!icons/*.png
+!supabase/
+!supabase/functions/
+!supabase/functions/push/
+!supabase/functions/push/index.ts
+!supabase/migrations/
+!supabase/migrations/*.sql
