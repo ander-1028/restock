@@ -1,12 +1,20 @@
 // 購清楚 3.4：手機推播（Supabase Edge Function「push」，verify_jwt 關掉，自己檢查身分）
 // - App 呼叫（帶登入的 Authorization）：type=test 推給自己；type=added 告訴同一張清單的其他人「加了東西」
 // - 排程呼叫（帶 x-cron-secret）：type=cron 檢查「提醒時間到了」和「家人買好了」
-// 需要的 secrets：VAPID_PUBLIC_KEY、VAPID_PRIVATE_KEY、VAPID_SUBJECT、CRON_SECRET
+// 金鑰放在 Supabase Vault（push_vapid_public、push_vapid_private、push_cron_secret），由 public.push_config() 只給 service role 讀
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
-webpush.setVapidDetails(Deno.env.get("VAPID_SUBJECT") || "mailto:restock@example.com", Deno.env.get("VAPID_PUBLIC_KEY")!, Deno.env.get("VAPID_PRIVATE_KEY")!);
+let CFG: { vapid_public: string; vapid_private: string; cron_secret: string } | null = null;
+async function cfg() {
+  if (CFG) return CFG;
+  const { data, error } = await admin.rpc("push_config");
+  if (error || !data) throw new Error("push_config missing");
+  CFG = data as any;
+  webpush.setVapidDetails("mailto:restock@example.com", CFG!.vapid_public, CFG!.vapid_private);
+  return CFG!;
+}
 
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { ...CORS, "Content-Type": "application/json" } });
@@ -78,8 +86,9 @@ Deno.serve(async req => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   let body: any = {};
   try { body = await req.json(); } catch { body = {}; }
+  const c = await cfg();
   if (body.type === "cron") {
-    const secret = Deno.env.get("CRON_SECRET");
+    const secret = c.cron_secret;
     if (!secret || req.headers.get("x-cron-secret") !== secret) return json({ error: "forbidden" }, 403);
     return json({ sent: await cron() });
   }
