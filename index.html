@@ -776,6 +776,7 @@ main.has-cobar ~ .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
 @media (prefers-reduced-motion:reduce){.ctx-ghost,.ctx-menu,.ctx-alert{animation:none}}
 .sheet .qa{margin:0;max-width:none;background:none;border:0;box-shadow:none;padding:0}
 .add-more{display:flex;gap:18px;flex-wrap:wrap;margin:16px 2px 4px}
+.add-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 12px;font-size:14px}
 
 /* ── 補貨週期（2026-12） ── */
 .rs-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px 6px;margin:0 0 28px}
@@ -1047,7 +1048,7 @@ var EN = {
   'Item 編號': 'Item number', '條碼': 'Barcode', '缺貨時': 'If out of stock', '可以買同品類其他牌子': 'Another brand is fine', '不可替代，缺貨就先不買': 'No substitutes; skip if out',
   '備註': 'Notes', '價籤照片': 'Price tag photo', '最後修改': 'Last edited', '加入購買清單': 'Add to a shopping list', '・已買': ' · bought',
   '・已有這項，會再加 1': ' · already there, adds 1 more', '要加到哪裡？': 'add to which list?', '目前沒有待採買的清單。': 'No lists to buy right now.',
-  '＋ 新建一張清單': '+ New list', '照片': 'Photo', '品牌': 'Brand', '規格': 'Size',
+  '＋ 新建一張清單': '+ New list', '＋ 開新清單': '+ New list', '要分開買（例如聚會）？': 'Shopping separately (like a party)?', '照片': 'Photo', '品牌': 'Brand', '規格': 'Size',
   '已經有照片了。再拍一張商品背面的條碼，之後請店員找東西會更方便。': 'Photo saved. A photo of the barcode on the back makes it easier for staff to find.',
   '還可以補上：': 'You can still add: ', '補充資料': 'Add details',
   // 商品編輯
@@ -2097,7 +2098,8 @@ function openAdd() {
   const inList = VIEW === 'list' && CUR_LIST && D.lists[CUR_LIST] && qaTargetId() === CUR_LIST;
   openSheet({
     title: inList ? '加到「' + D.lists[CUR_LIST].title + '」' : '新增要買的', qa: true,
-    html: qaBox(true) + '<div class="add-more"><button class="btn-link" data-act="new-list">另開一張清單 ›</button><button class="btn-link" data-act="new-product">建立完整商品資料 ›</button></div>',
+    html: '<div class="add-top"><span class="muted">要分開買（例如聚會）？</span><button class="btn btn-secondary btn-sm" data-act="new-list">＋ 開新清單</button></div>' +
+      qaBox(true) + '<div class="add-more"><button class="btn-link" data-act="new-product">建立完整商品資料 ›</button></div>',
     rerender: qaSheetRefresh
   });
   render();
